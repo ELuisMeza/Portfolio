@@ -11,5 +11,7 @@ export const all_skills: string[] = [
   "PostgreSQL",
   "Git",
   'Github',
-  "MongoDB"
+  "MongoDB",
+  "SpringBoot",
+  "Java",
 ];

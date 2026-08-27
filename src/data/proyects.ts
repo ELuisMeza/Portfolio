@@ -85,6 +85,28 @@ const shared = {
       "learning/14",
     ],
   },
+  protec: {
+    technologies: [
+      "Java 25",
+      "Spring Boot",
+      "PostgreSQL",
+      "React",
+      "Typescript",
+      "WhatsApp",
+    ],
+    demoURL: "https://github.com/ELuisMeza/Protec_Full.git",
+    repoURL: "https://github.com/ELuisMeza/Protec_Full.git",
+    image: "protec/1",
+    imagesDetail: [
+      "protec/1",
+      "protec/2",
+      "protec/3",
+      "protec/4",
+      "protec/5",
+      "protec/6",
+      "protec/7",
+    ],
+  },
   vansi: {
     technologies: ["FastAPI", "Ollama", "MongoDB", "chromaDB", "React", "Anime.js"],
     demoURL: "https://github.com/ELuisMeza/vansi_full.git",
@@ -98,14 +120,20 @@ const byLocale: Record<Locale, Type_Proyect[]> = {
     {
       title: "SHOP.CO",
       description:
-        "Plataforma web de e-commerce que permite a los usuarios registrarse, comprar y vender productos en un entorno colaborativo. Incluye gestión de productos, carritos de compra visibles entre usuarios y procesamiento de pagos integrado mediante la API de PayPal. Arquitectura orientada a transacciones seguras y escalabilidad. n/ n/ **(DESPLEGADO EN VERCEL, USANDO CLOUDINARY PARA EL ALMACENAMIENTO DE IMAGENES Y CONFIGURADO INICIALMENTE LA API DE PAYPAL)**",
+      "Plataforma web de e-commerce que permite a los usuarios registrarse, comprar y vender productos en un entorno colaborativo. Incluye gestión de productos, carritos de compra visibles entre usuarios y procesamiento de pagos integrado mediante la API de PayPal. Arquitectura orientada a transacciones seguras y escalabilidad. n/ n/ **(DESPLEGADO EN VERCEL, USANDO CLOUDINARY PARA EL ALMACENAMIENTO DE IMAGENES Y CONFIGURADO INICIALMENTE LA API DE PAYPAL)**",
       ...shared.shopCo,
     },
     {
       title: "Pulse",
       description:
-        "Plataforma de mensajería en tiempo real inspirada en Discord, que permite a los usuarios unirse a canales, crear canales públicos y privados, y comunicarse de forma simultánea mediante chat en tiempo real. Construida con WebSockets para baja latencia y eventos en vivo, utilizando Angular en el frontend y una arquitectura backend escalable orientada a colaboración.",
+      "Plataforma de mensajería en tiempo real inspirada en Discord, que permite a los usuarios unirse a canales, crear canales públicos y privados, y comunicarse de forma simultánea mediante chat en tiempo real. Construida con WebSockets para baja latencia y eventos en vivo, utilizando Angular en el frontend y una arquitectura backend escalable orientada a colaboración.",
       ...shared.pulse,
+    },
+    {
+      title: "Protec",
+      description:
+        "Plataforma de tienda tecnológica para cámaras, PCs, accesorios y componentes. El backend está construido con **Java 25** y **Spring Boot**, con persistencia en **PostgreSQL**, y el frontend en **React**. Integra envío de cotizaciones por **WhatsApp**. Arquitectura REST que separa cliente y API, orientada a catálogo de productos y flujo de compra.",
+      ...shared.protec,
     },
     {
       title: "System Learning",
@@ -124,14 +152,20 @@ const byLocale: Record<Locale, Type_Proyect[]> = {
     {
       title: "SHOP.CO",
       description:
-        "E-commerce web platform where users can register, buy, and sell products in a collaborative environment. Includes product management, shared shopping carts across users, and integrated payment processing via the PayPal API. Architecture focused on secure transactions and scalability. n/ n/ **(DEPLOYED ON VERCEL, USING CLOUDINARY FOR IMAGE STORAGE AND INITIAL PAYPAL API SETUP)**",
+      "E-commerce web platform where users can register, buy, and sell products in a collaborative environment. Includes product management, shared shopping carts across users, and integrated payment processing via the PayPal API. Architecture focused on secure transactions and scalability. n/ n/ **(DEPLOYED ON VERCEL, USING CLOUDINARY FOR IMAGE STORAGE AND INITIAL PAYPAL API SETUP)**",
       ...shared.shopCo,
     },
     {
       title: "Pulse",
       description:
-        "Real-time messaging platform inspired by Discord: users can join channels, create public and private channels, and chat simultaneously. Built with WebSockets for low latency and live events, Angular on the frontend, and a scalable backend architecture focused on collaboration.",
+      "Real-time messaging platform inspired by Discord: users can join channels, create public and private channels, and chat simultaneously. Built with WebSockets for low latency and live events, Angular on the frontend, and a scalable backend architecture focused on collaboration.",
       ...shared.pulse,
+    },
+    {
+      title: "Protec",
+      description:
+        "Tech store platform for cameras, PCs, accessories, and components. The backend is built with **Java 25** and **Spring Boot**, persistence in **PostgreSQL**, and a **React** frontend. Includes **WhatsApp** messaging to send quotes. REST architecture that splits client and API, focused on product catalog and the purchase flow.",
+      ...shared.protec,
     },
     {
       title: "System Learning",

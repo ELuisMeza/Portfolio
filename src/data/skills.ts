@@ -4,7 +4,8 @@ export type SkillCategoryId =
   | "backend"
   | "databases"
   | "ai"
-  | "tools";
+  | "tools"
+  | "spoken";
 
 export type Skill = {
   name: string;

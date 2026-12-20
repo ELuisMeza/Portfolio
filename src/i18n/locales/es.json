@@ -5,7 +5,7 @@
     "copyrightName": "Luis Meza Corilla"
   },
   "sidebar": {
-    "role": "Desarrollador Web Fullstack IA",
+    "role": "Desarrollador Fullstack IA",
     "cv": "Ver CV",
     "photoAlt": "Luis Meza",
     "socialAria": "Redes sociales"
@@ -64,7 +64,10 @@
     "backend": "Backend",
     "databases": "Bases de datos",
     "ai": "IA / ML",
-    "tools": "DevOps / Tools"
+    "tools": "DevOps / Tools",
+    "spoken": "Idiomas",
+    "spokenEs": "Español (nativo)",
+    "spokenEn": "Inglés (intermedio – B2)"
   },
   "cta": {
     "aria": "Trabajemos juntos",

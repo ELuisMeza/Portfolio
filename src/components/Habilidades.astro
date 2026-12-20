@@ -18,7 +18,16 @@ const categoryLabel = {
   databases: t("skills.databases"),
   ai: t("skills.ai"),
   tools: t("skills.tools"),
+  spoken: t("skills.spoken"),
 } as const;
+
+const categories = [
+  ...skillCategories,
+  {
+    id: "spoken" as const,
+    skills: [{ name: t("skills.spokenEs") }, { name: t("skills.spokenEn") }],
+  },
+];
 ---
 
 <section
@@ -30,7 +39,7 @@ const categoryLabel = {
 
   <div data-reveal-group class="skill-grid grid gap-4 md:grid-cols-2">
     {
-      skillCategories.map((category) => (
+      categories.map((category) => (
         <article
           data-reveal
           data-spotlight

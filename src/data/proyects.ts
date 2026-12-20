@@ -2,7 +2,9 @@ import type { Locale } from "../i18n/types";
 
 export type Type_Proyect = {
   title: string;
+  subtitle?: string;
   description: string;
+  highlights?: string[];
   technologies: string[];
   demoURL: string;
   repoURL: string;
@@ -112,33 +114,57 @@ const shared = {
     demoURL: "https://github.com/ELuisMeza/vansi_full.git",
     repoURL: "https://github.com/ELuisMeza/vansi_full.git",
     image: "vansi",
-  }
+  },
 };
 
 const byLocale: Record<Locale, Type_Proyect[]> = {
   es: [
     {
       title: "Vansi",
+      subtitle: "Plataforma de aprendizaje de inglés con IA",
       description:
-        "Plataforma web para practicar inglés con un agente conversacional de texto y voz. Incorpora **RAG** (embeddings y búsqueda vectorial en **ChromaDB**) para adaptar las respuestas al nivel CEFR del alumno.",
+        "Plataforma web para practicar inglés con agente conversacional de texto y voz. Incorpora RAG (embeddings y búsqueda vectorial en ChromaDB) para adaptar las respuestas al nivel CEFR del alumno.",
+      highlights: [
+        "Desarrollé el núcleo del producto: API del agente conversacional con Ollama, pipeline RAG CEFR (embeddings, ChromaDB y system prompt) e integración de voz con Whisper/faster-whisper y Edge TTS.",
+        "Diseñé la persistencia en MongoDB para usuarios, chats, mensajes, configuración del agente y registro de errores del alumno.",
+        "Implementé autenticación con email y contraseña (hashing + JWT en cookies httpOnly) y rutas protegidas en el frontend.",
+      ],
       ...shared.vansi,
     },
     {
-      title: "SHOP.CO",
+      title: "SHOP-CO",
+      subtitle: "E-commerce",
       description:
-        "Plataforma de comercio electrónico para registrarse, publicar, comprar y vender productos, con carrito y pagos en línea. Backend en **NestJS** con **PayPal API** y modelo relacional en **PostgreSQL**.",
+        "Plataforma de comercio electrónico que permite a usuarios registrarse, publicar, comprar y vender productos con carrito de compras y pagos en línea.",
+      highlights: [
+        "Desarrollé el backend en NestJS con integración de PayPal API como pasarela de pagos y modelo relacional normalizado en PostgreSQL.",
+        "Construí el frontend con arquitectura por capas (presentación, lógica, servicios y utilidades), custom hooks y cliente Axios centralizado.",
+        "Dockericé frontend y backend para un despliegue ágil y reproducible.",
+      ],
       ...shared.shopCo,
     },
     {
       title: "Pulse",
+      subtitle: "Plataforma de mensajería en tiempo real",
       description:
-        "Plataforma de mensajería en tiempo real inspirada en Discord, con canales públicos y privados de baja latencia. Mensajería multi-usuario con **WebSockets** y **Socket.IO**, y frontend en **Angular**.",
+        "Plataforma inspirada en Discord para comunicación simultánea mediante canales públicos y privados de baja latencia.",
+      highlights: [
+        "Implementé mensajería en tiempo real entre múltiples usuarios usando WebSockets con Socket.IO.",
+        "Construí el frontend en Angular utilizando Signals para un manejo reactivo y fluido del estado.",
+        "Diseñé el esquema relacional de base de datos con tablas intermedias para canales, membresías y mensajes.",
+      ],
       ...shared.pulse,
     },
     {
       title: "Protec",
+      subtitle: "E-commerce",
       description:
-        "Tienda tecnológica construida con **Java 25**, **Spring Boot**, **PostgreSQL** y **React**, con arquitectura REST y envío automatizado de cotizaciones por **WhatsApp**.",
+        "Tienda tecnológica construida con Java 25, Spring Boot, PostgreSQL y React, con arquitectura REST y envío automatizado de cotizaciones por WhatsApp.",
+      highlights: [
+        "Desarrollé la API REST en Java 25 y Spring Boot con persistencia en PostgreSQL para gestión de catálogo, productos y cotizaciones.",
+        "Implementé el servicio de envío de cotizaciones por WhatsApp integrado al flujo de compra.",
+        "Construí el frontend en React con arquitectura por capas para separar presentación, lógica y consumo de servicios.",
+      ],
       ...shared.protec,
     },
     {
@@ -151,26 +177,50 @@ const byLocale: Record<Locale, Type_Proyect[]> = {
   en: [
     {
       title: "Vansi",
+      subtitle: "AI-Powered English Learning Platform",
       description:
-        "Web platform for practicing English with a text and voice conversational agent. Uses **RAG** (embeddings and vector search in **ChromaDB**) to adapt responses to the learner's CEFR level.",
+        "Web platform for practicing English with a text and voice conversational agent. Uses RAG (embeddings and vector search in ChromaDB) to adapt responses to the learner's CEFR level.",
+      highlights: [
+        "Built the core product: conversational agent API with Ollama, CEFR RAG pipeline (embeddings, ChromaDB, and system prompt), and voice integration with Whisper/faster-whisper and Edge TTS.",
+        "Designed MongoDB persistence for users, chats, messages, agent configuration, and learner error tracking.",
+        "Implemented email and password authentication (hashing + JWT in httpOnly cookies) and protected frontend routes.",
+      ],
       ...shared.vansi,
     },
     {
-      title: "SHOP.CO",
+      title: "SHOP-CO",
+      subtitle: "E-commerce",
       description:
-        "E-commerce platform for signing up, listing, buying, and selling products, with a cart and online payments. **NestJS** backend with the **PayPal API** and a relational model in **PostgreSQL**.",
+        "E-commerce platform allowing users to sign up, list, buy, and sell products with a cart and online payments.",
+      highlights: [
+        "Developed the NestJS backend with PayPal API payment gateway integration and a normalized relational schema in PostgreSQL.",
+        "Built the frontend with a layered architecture (presentation, logic, services, and utilities), custom hooks, and a centralized Axios client.",
+        "Dockerized both frontend and backend for fast, reproducible deployments.",
+      ],
       ...shared.shopCo,
     },
     {
       title: "Pulse",
+      subtitle: "Real-Time Messaging Platform",
       description:
-        "Discord-inspired real-time messaging platform with low-latency public and private channels. Multi-user messaging with **WebSockets** and **Socket.IO**, and an **Angular** frontend.",
+        "Discord-inspired platform for simultaneous low-latency communication across public and private channels.",
+      highlights: [
+        "Implemented real-time multi-user messaging using WebSockets with Socket.IO.",
+        "Built the Angular frontend using Signals for reactive, seamless state management.",
+        "Designed the relational database schema with join tables for channels, memberships, and messages.",
+      ],
       ...shared.pulse,
     },
     {
       title: "Protec",
+      subtitle: "E-commerce",
       description:
-        "Tech store built with **Java 25**, **Spring Boot**, **PostgreSQL**, and **React**, with a REST architecture and automated **WhatsApp** quote delivery.",
+        "Tech store built with Java 25, Spring Boot, PostgreSQL, and React, featuring a REST architecture and automated WhatsApp quote delivery.",
+      highlights: [
+        "Developed the REST API in Java 25 and Spring Boot with PostgreSQL persistence for catalog, product, and quote management.",
+        "Implemented a WhatsApp quote-sending service integrated into the checkout flow.",
+        "Built the React frontend with a layered architecture separating presentation, logic, and API services.",
+      ],
       ...shared.protec,
     },
     {

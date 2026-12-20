@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Luis Meza",
-    "description": "Luis Meza's portfolio — fullstack web developer with applied AI.",
+    "description": "Fullstack Web Developer with 2+ years of experience building production web applications and ERP systems using React, Next.js, NestJS, FastAPI, PostgreSQL, and cloud deployments on AWS and GCP.",
     "copyrightName": "Luis Meza Corilla"
   },
   "sidebar": {
@@ -27,24 +27,24 @@
   "about": {
     "title": "About me",
     "aria": "About me",
-    "kicker": "Fullstack AI",
-    "summary": "**Fullstack** developer with 2+ years building production web apps and ERP systems, with applied AI and real-time features.",
-    "summaryDetail": "I work with React, Next.js, NestJS, FastAPI, and PostgreSQL, and deploy on AWS and GCP. I build conversational agents, RAG, and vector search, plus real-time systems with WebSockets.",
+    "kicker": "Professional summary",
+    "summary": "Fullstack Web Developer with 2+ years of experience building production web applications and ERP systems using React, Next.js, NestJS, FastAPI, PostgreSQL, and cloud deployments on AWS and GCP.",
+    "summaryDetail": "Experienced in building applied AI features (conversational agents, RAG, embeddings, and vector search) and real-time systems with WebSockets. Intermediate English (B2).",
     "statusLabel": "Now",
     "statusRole": "Alticsa",
     "statusLocation": "FullStack · Lima, Peru",
-    "statusAvailability": "Active",
-    "pillarsTitle": "Focus",
+    "statusAvailability": "Present",
+    "pillarsTitle": "Technical skills",
     "pillar1Title": "Frontend",
-    "pillar1Text": "React, Next.js, Angular, Astro, and Tailwind CSS for production interfaces.",
+    "pillar1Text": "React · Next.js · Angular · Astro · Tailwind CSS",
     "pillar2Title": "Backend",
-    "pillar2Text": "NestJS, FastAPI, Spring Boot, WebSockets, and PostgreSQL.",
-    "pillar3Title": "Applied AI",
-    "pillar3Text": "Conversational agents, RAG, embeddings, and vector search.",
-    "factsTitle": "Quick facts",
-    "factExperience": "2+ years on production apps and ERP systems",
-    "factEnglish": "Intermediate English (B2)",
-    "factTeam": "Systems Engineering at UPC (in progress)"
+    "pillar2Text": "NestJS · FastAPI · Node.js · Spring Boot · WebSockets (Socket.IO)",
+    "pillar3Title": "AI / ML",
+    "pillar3Text": "Ollama · RAG · Embeddings",
+    "factsTitle": "Education and languages",
+    "factExperience": "Systems Engineering",
+    "factEnglish": "Universidad Peruana de Ciencias Aplicadas (UPC) – Lima, Peru (In progress)",
+    "factTeam": "Spanish (Native) · English (Intermediate – B2)"
   },
   "experience": {
     "title": "Experience",
@@ -59,10 +59,12 @@
   "skills": {
     "title": "Skills",
     "aria": "My skills",
+    "languages": "Programming",
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Databases",
-    "tools": "Tools"
+    "ai": "AI / ML",
+    "tools": "DevOps / Tools"
   },
   "cta": {
     "aria": "Work together",
@@ -71,7 +73,7 @@
     "phone": "Phone",
     "copy": "Copy email",
     "copied": "Copied!",
-    "text": "If you need a fullstack developer for production apps, real-time systems, or applied AI features, feel free to reach out. I'm ready to contribute to your next project."
+    "text": "If you're looking for a committed developer with a strong sense of responsibility and teamwork, feel free to reach out. I'm ready to bring my passion and skills to your next project."
   },
   "projectCard": {
     "demo": "Demo",

@@ -1,6 +1,8 @@
 ---
 import SparklesCore from "../components/SparklesCore";
 import type { Locale } from "../i18n/types";
+import "lenis/dist/lenis.css";
+import "../styles/globals.css";
 
 interface Props {
   title: string;
@@ -20,11 +22,21 @@ const { title, description, lang } = Astro.props;
     <link rel="icon" type="image/webp" href="/favicon.webp" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <script is:inline>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+      }
+    </script>
   </head>
 
   <body
     class="bg-black leading-relaxed text-neutral-200 tracking-wide antialiased selection:bg-neutral-300 selection:text-neutral-900 z-10 relative"
   >
+    <div
+      data-scroll-progress
+      class="fixed left-0 top-0 z-[70] h-0.5 w-full origin-left scale-x-0 bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400"
+    >
+    </div>
     <SparklesCore
       client:idle
       id="tsparticlesfullpage"

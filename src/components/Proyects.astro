@@ -1,6 +1,7 @@
 ---
 import { getProjects } from "../data/proyects";
 import CardProyect from "./CardProyect.astro";
+import SectionHeading from "./SectionHeading.astro";
 import type { Locale } from "../i18n/types";
 import { getT } from "../i18n/server";
 
@@ -13,17 +14,33 @@ const t = getT(locale);
 const all_proyects = getProjects(locale);
 ---
 
-<section id="Proyectos" aria-label={t("projects.aria")}>
-  <div class="sticky top-0 z-30 w-screen py-3 backdrop-blur-xl lg:hidden">
-    <h2 class="text-lg font-bold uppercase tracking-widest text-neutral-200">
-      {t("projects.title")}
-    </h2>
+<section
+  id="Proyectos"
+  data-projects
+  aria-label={t("projects.aria")}
+  class="relative z-10 py-24 md:py-32 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:overflow-hidden lg:py-0"
+>
+  <div class="mx-auto w-full max-w-6xl px-6 md:px-12">
+    <SectionHeading index="03" title={t("projects.title")} />
+    <p class="-mt-8 mb-8 text-sm text-neutral-500 md:-mt-12">
+      {t("projects.hint")}
+    </p>
   </div>
-  <ol class="flex flex-col gap-6 mt-6">
-    {
-      all_proyects.map((proyect) => (
-        <CardProyect locale={locale} {...proyect} />
-      ))
-    }
+
+  <ol
+    data-projects-track
+    class="flex flex-col gap-8 px-6 md:px-12 lg:w-max lg:flex-row lg:pl-[max(3rem,calc((100vw_-_72rem)/2_+_3rem))] lg:pr-[10vw]"
+  >
+    {all_proyects.map((proyect) => <CardProyect locale={locale} {...proyect} />)}
   </ol>
+
+  <div class="mx-auto mt-10 hidden w-full max-w-6xl px-12 lg:block">
+    <div class="h-px w-full bg-white/10">
+      <div
+        data-projects-progress
+        class="h-px origin-left scale-x-0 bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400"
+      >
+      </div>
+    </div>
+  </div>
 </section>

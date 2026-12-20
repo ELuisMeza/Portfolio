@@ -3,6 +3,7 @@ import { getExperiences } from "../data/experiencies";
 import { renderWithStrong } from "../utils/transformStrong";
 import type { Locale } from "../i18n/types";
 import { getT } from "../i18n/server";
+import SectionHeading from "./SectionHeading.astro";
 
 interface Props {
   locale: Locale;
@@ -13,52 +14,67 @@ const t = getT(locale);
 const all_experiences = getExperiences(locale);
 ---
 
-<section id="experience" aria-label={t("experience.aria")}>
-  <div
-    class="sticky top-0 z-30 w-screen py-3 backdrop-blur-xl md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0"
-  >
-    <h2 class="text-lg font-bold uppercase tracking-widest text-neutral-200">
-      {t("experience.title")}
-    </h2>
-  </div>
+<section
+  id="experience"
+  aria-label={t("experience.aria")}
+  class="relative z-10 mx-auto max-w-5xl px-6 py-24 md:px-12 md:py-32"
+>
+  <SectionHeading index="02" title={t("experience.title")} />
 
-  <div class="w-full flex flex-col gap-6 mt-7 max-w-[800px] mx-auto">
+  <div class="flex flex-col gap-8 lg:gap-24">
     {
-      all_experiences.map((experience) => {
-        return (
-          <div class="flex flex-col lg:flex-row items-start gap-4 bg-color-hover rounded-xl p-6 shadow-md lg:bg-transparent lg:border-2 lg:border-color-hover lg:hover:bg-color-hover duration-150">
-            <img
-              src={`/imgs/experience/${experience.image}`}
-              alt={experience.companyName}
-              class="w-16 h-16 object-cover rounded-lg shadow-sm"
-            />
+      all_experiences.map((experience, index) => (
+        <div
+          data-stack-card
+          class="origin-top lg:sticky"
+          style={`top: calc(7rem + ${index * 2}rem)`}
+        >
+          <article
+            data-reveal
+            class="relative overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/90 p-6 shadow-2xl shadow-black/50 backdrop-blur-xl md:p-10"
+          >
+            <span
+              aria-hidden="true"
+              class="absolute right-6 top-2 font-mono text-7xl font-bold text-white/5 md:text-8xl"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
 
-            <div class="flex flex-col gap-2 text-sm">
-              <div>
-                <h3 class="text-base font-bold text-neutral-100">
-                  {experience.title}
-                </h3>
-                <p class="text-neutral-300">
-                  {experience.companyName} <br />
-                  <span class="text-xs text-neutral-400">
-                    ({experience.time})
+            <div class="relative flex flex-col gap-6 md:flex-row md:items-start">
+              <img
+                src={`/imgs/experience/${experience.image}`}
+                alt={experience.companyName}
+                class="h-16 w-16 rounded-2xl object-cover shadow-lg"
+              />
+
+              <div class="flex-1">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 class="text-xl font-bold text-neutral-50 md:text-2xl">
+                      {experience.title}
+                    </h3>
+                    <p class="text-neutral-400">{experience.companyName}</p>
+                  </div>
+                  <span class="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 font-mono text-xs text-sky-300">
+                    {experience.time}
                   </span>
-                </p>
+                </div>
+
+                <p class="mt-4 text-neutral-300">{experience.description}</p>
+
+                <ul class="mt-4 space-y-2 text-sm text-neutral-400">
+                  {experience.activities.map((responsibility) => (
+                    <li class="flex gap-3">
+                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                      <span set:html={renderWithStrong(responsibility)} />
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <p class="text-neutral-400 leading-relaxed">
-                {experience.description}
-              </p>
-
-              <ul class="list-disc list-inside text-neutral-400 pl-1 space-y-1">
-                {experience.activities.map((responsibility) => {
-                  return <li set:html={renderWithStrong(responsibility)}></li>;
-                })}
-              </ul>
             </div>
-          </div>
-        );
-      })
+          </article>
+        </div>
+      ))
     }
   </div>
 </section>

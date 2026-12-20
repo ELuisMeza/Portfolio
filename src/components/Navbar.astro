@@ -1,0 +1,48 @@
+---
+import type { Locale } from "../i18n/types";
+import { getT } from "../i18n/server";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getT(locale);
+
+const links = [
+  { href: "#about", label: t("about.title") },
+  { href: "#experience", label: t("experience.title") },
+  { href: "#Proyectos", label: t("projects.title") },
+  { href: "#habilidades", label: t("skills.title") },
+  { href: "#work-together", label: t("nav.contact") },
+];
+---
+
+<nav
+  aria-label={t("nav.aria")}
+  class="fixed left-1/2 top-6 z-[60] hidden -translate-x-1/2 md:block"
+>
+  <div
+    class="relative rounded-full border border-white/10 bg-neutral-950/60 p-1 text-sm shadow-lg shadow-black/40 backdrop-blur-xl"
+  >
+    <span
+      data-nav-indicator
+      aria-hidden="true"
+      class="absolute left-0 top-0 rounded-full bg-white/10 opacity-0"></span>
+    <ul class="flex items-center gap-1">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              data-nav-link
+              href={link.href}
+              class="relative block whitespace-nowrap rounded-full px-4 py-1.5 text-neutral-400 transition-colors duration-300 hover:text-neutral-100 aria-[current=location]:text-neutral-50"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>

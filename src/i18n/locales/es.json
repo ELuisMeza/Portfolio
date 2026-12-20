@@ -10,6 +10,14 @@
     "photoAlt": "Luis Meza",
     "socialAria": "Redes sociales"
   },
+  "nav": {
+    "aria": "Navegación principal",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "greeting": "Hola, soy",
+    "scroll": "Desliza"
+  },
   "language": {
     "label": "Idioma",
     "es": "Español",
@@ -28,7 +36,8 @@
   },
   "projects": {
     "title": "Proyectos",
-    "aria": "Proyectos"
+    "aria": "Proyectos",
+    "hint": "Haz clic en un proyecto para ver su galería"
   },
   "skills": {
     "title": "Habilidades",
@@ -36,6 +45,11 @@
   },
   "cta": {
     "aria": "Trabajemos juntos",
+    "title": "¿Trabajamos juntos?",
+    "email": "Email",
+    "phone": "Teléfono",
+    "copy": "Copiar email",
+    "copied": "¡Copiado!",
     "text": "Si estás buscando un desarrollador comprometido, con un fuerte enfoque en la responsabilidad y el trabajo en equipo, no dudes en contactarme. Estoy listo para aportar mi pasión y habilidades a tu próximo proyecto."
   },
   "projectCard": {

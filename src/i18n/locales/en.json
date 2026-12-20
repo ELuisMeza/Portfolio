@@ -10,6 +10,14 @@
     "photoAlt": "Luis Meza",
     "socialAria": "Social media"
   },
+  "nav": {
+    "aria": "Main navigation",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "scroll": "Scroll"
+  },
   "language": {
     "label": "Language",
     "es": "Español",
@@ -28,7 +36,8 @@
   },
   "projects": {
     "title": "Projects",
-    "aria": "Projects"
+    "aria": "Projects",
+    "hint": "Click a project to open its gallery"
   },
   "skills": {
     "title": "Skills",
@@ -36,6 +45,11 @@
   },
   "cta": {
     "aria": "Work together",
+    "title": "Shall we work together?",
+    "email": "Email",
+    "phone": "Phone",
+    "copy": "Copy email",
+    "copied": "Copied!",
     "text": "If you're looking for a committed developer with a strong sense of responsibility and teamwork, feel free to reach out. I'm ready to bring my passion and skills to your next project."
   },
   "projectCard": {

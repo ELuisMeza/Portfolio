@@ -1,0 +1,121 @@
+---
+import { social_networks } from "../data/socials";
+import type { Locale } from "../i18n/types";
+import { getT } from "../i18n/server";
+import Icon from "./Icon.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getT(locale);
+const cvHref = locale === "en" ? "/CV_Luis_Meza_EN.pdf" : "/CV_Luis_Meza.pdf";
+const name = "Luis Meza";
+---
+
+<section
+  id="hero"
+  class="relative z-10 flex min-h-[100svh] items-center justify-center px-6 pb-24 pt-28"
+>
+  <div data-hero-content class="flex flex-col items-center text-center">
+    <div data-hero-item class="relative mb-8">
+      <div
+        aria-hidden="true"
+        class="absolute -inset-1 animate-pulse rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 opacity-60 blur-md"
+      >
+      </div>
+      <img
+        src="/imgs/yo.jpg"
+        alt={t("sidebar.photoAlt")}
+        class="relative h-28 w-28 rounded-full object-cover ring-2 ring-white/20 md:h-32 md:w-32"
+      />
+    </div>
+
+    <p
+      data-hero-item
+      class="mb-2 font-mono text-sm uppercase tracking-[0.3em] text-sky-300/80"
+    >
+      {t("hero.greeting")}
+    </p>
+
+    <h1
+      aria-label={name}
+      class="flex flex-wrap justify-center gap-x-[0.25em] text-6xl font-bold tracking-tight md:text-8xl lg:text-9xl"
+    >
+      {
+        name.split(" ").map((word) => (
+          <span
+            aria-hidden="true"
+            class="inline-block whitespace-nowrap [perspective:800px]"
+          >
+            {word.split("").map((char) => (
+              <span
+                data-hero-char
+                class="inline-block bg-gradient-to-b from-neutral-50 to-neutral-500 bg-clip-text pb-2 text-transparent transition-transform duration-300 ease-out hover:-translate-y-3 hover:from-sky-300 hover:to-indigo-500"
+              >
+                {char}
+              </span>
+            ))}
+          </span>
+        ))
+      }
+    </h1>
+
+    <h2 data-hero-item class="mt-4 text-lg text-neutral-400 md:text-2xl">
+      {t("sidebar.role")}
+    </h2>
+
+    <div
+      data-hero-item
+      class="mt-10 flex flex-wrap items-center justify-center gap-4"
+    >
+      <a
+        data-magnetic
+        href={cvHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex items-center gap-2 rounded-full bg-neutral-100 px-6 py-3 text-sm font-semibold text-neutral-900 transition-colors hover:bg-white"
+      >
+        <Icon
+          name="download"
+          draw
+          class="h-5 w-5 transition-transform duration-300 group-hover:translate-y-0.5"
+        />
+        {t("sidebar.cv")}
+        <span class="h-2 w-2 animate-pulse rounded-full bg-green-500"></span>
+      </a>
+      <ul class="flex items-center gap-3" aria-label={t("sidebar.socialAria")}>
+        {
+          social_networks.map((social) => (
+            <li>
+              <a
+                data-magnetic
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                class="group flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 backdrop-blur transition-colors hover:border-white/40 hover:bg-white/10"
+              >
+                <Icon name={social.name} draw class="h-5 w-5" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div
+    class="absolute bottom-8 left-1/2 -translate-x-1/2 [@media(max-height:760px)]:hidden"
+  >
+    <a
+      data-hero-item
+      href="#about"
+      class="flex flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-neutral-500 transition-colors hover:text-neutral-300"
+    >
+      {t("hero.scroll")}
+      <Icon name="arrow-down" class="scroll-cue h-5 w-5" />
+    </a>
+  </div>
+</section>

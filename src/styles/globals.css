@@ -2,3 +2,81 @@
 .resalt-text{
     @apply bg-[#e5e5e5] text-gray-950 px-1 rounded-md
 }
+
+.motion [data-hero-item],
+.motion [data-hero-char],
+.motion [data-reveal] {
+    opacity: 0;
+}
+
+.spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%), rgba(56, 189, 248, 0.12), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.spotlight:hover::before {
+    opacity: 1;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
+    animation-direction: var(--marquee-direction, normal);
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee {
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+@keyframes scroll-cue {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(8px);
+        opacity: 0.4;
+    }
+}
+
+.scroll-cue {
+    animation: scroll-cue 1.8s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-14deg); }
+    40% { transform: rotate(12deg); }
+    60% { transform: rotate(-8deg); }
+    80% { transform: rotate(6deg); }
+}
+
+.group:hover .icon-wiggle {
+    animation: wiggle 0.6s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .scroll-cue,
+    .group:hover .icon-wiggle {
+        animation: none;
+    }
+}

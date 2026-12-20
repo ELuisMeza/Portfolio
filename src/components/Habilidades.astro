@@ -2,6 +2,7 @@
 import { all_skills } from "../data/skills";
 import type { Locale } from "../i18n/types";
 import { getT } from "../i18n/server";
+import SectionHeading from "./SectionHeading.astro";
 
 interface Props {
   locale: Locale;
@@ -9,24 +10,44 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getT(locale);
+const half = Math.ceil(all_skills.length / 2);
+const rows = [all_skills.slice(0, half), all_skills.slice(half)];
 ---
 
-<section id="habilidades" aria-label={t("skills.aria")}>
-  <div
-    class="sticky top-0 z-30 w-screen py-3 backdrop-blur-xl md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0"
-  >
-    <h2 class="text-lg font-bold uppercase tracking-widest text-neutral-200">
-      {t("skills.title")}
-    </h2>
+<section
+  id="habilidades"
+  aria-label={t("skills.aria")}
+  class="relative z-10 py-24 md:py-32"
+>
+  <div class="mx-auto max-w-6xl px-6 md:px-12">
+    <SectionHeading index="04" title={t("skills.title")} />
   </div>
-  <div
-    class="w-full flex justify-center flex-wrap gap-3 mt-7 max-w-[800px] mx-auto"
-  >
+
+  <div data-reveal class="flex flex-col gap-4">
     {
-      all_skills.map((skill) => (
-        <div class="bg-color-hover rounded-lg min-w-24 py-3 flex flex-col items-center lg:bg-transparent lg:border-2 lg:border-color-hover lg:hover:bg-color-hover duration-150">
-          <img src={`/icons/tools/${skill}.svg`} alt={skill} class="h-10" />
-          <span>{skill}</span>
+      rows.map((row, rowIndex) => (
+        <div
+          class="marquee overflow-hidden"
+          style={`--marquee-direction: ${rowIndex % 2 === 0 ? "normal" : "reverse"}`}
+        >
+          <ul class="marquee-track flex w-max">
+            {[...row, ...row].map((skill, index) => {
+              const isClone = index >= row.length;
+              return (
+                <li
+                  aria-hidden={isClone ? "true" : undefined}
+                  class="group mr-4 flex w-36 shrink-0 flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-6 transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.07]"
+                >
+                  <img
+                    src={`/icons/tools/${skill}.svg`}
+                    alt={isClone ? "" : skill}
+                    class="h-12 w-12 transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:rotate-[8deg] group-hover:scale-110"
+                  />
+                  <span class="text-sm text-neutral-300">{skill}</span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       ))
     }

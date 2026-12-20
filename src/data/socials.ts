@@ -1,5 +1,7 @@
+import type { IconName } from "./icons";
+
 type Type_RRSS = {
-  name: string
+  name: IconName
   url: string
 }
 

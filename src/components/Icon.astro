@@ -1,0 +1,26 @@
+---
+import { icons, type IconName } from "../data/icons";
+
+interface Props {
+  name: IconName;
+  class?: string;
+  draw?: boolean;
+}
+
+const { name, class: className, draw = false } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  class={className}
+  data-draw={draw ? "" : undefined}
+>
+  {icons[name].map((d) => <path d={d} />)}
+</svg>

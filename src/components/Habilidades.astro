@@ -12,9 +12,11 @@ const { locale } = Astro.props;
 const t = getT(locale);
 
 const categoryLabel = {
+  languages: t("skills.languages"),
   frontend: t("skills.frontend"),
   backend: t("skills.backend"),
   databases: t("skills.databases"),
+  ai: t("skills.ai"),
   tools: t("skills.tools"),
 } as const;
 ---
@@ -41,12 +43,14 @@ const categoryLabel = {
             {category.skills.map((skill) => (
               <li>
                 <div class="skill-pill flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-neutral-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-white/[0.08]">
-                  <img
-                    src={`/icons/tools/${skill}.svg`}
-                    alt=""
-                    class="h-5 w-5"
-                  />
-                  <span>{skill}</span>
+                  {skill.icon && (
+                    <img
+                      src={`/icons/tools/${skill.icon}.svg`}
+                      alt=""
+                      class="h-5 w-5"
+                    />
+                  )}
+                  <span>{skill.name}</span>
                 </div>
               </li>
             ))}

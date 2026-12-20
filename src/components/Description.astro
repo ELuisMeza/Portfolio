@@ -1,7 +1,6 @@
 ---
 import type { Locale } from "../i18n/types";
 import { getT } from "../i18n/server";
-import { renderWithStrong } from "../utils/transformStrong";
 import SectionHeading from "./SectionHeading.astro";
 
 interface Props {
@@ -43,11 +42,10 @@ const facts = [
       <p class="font-mono text-xs uppercase tracking-[0.25em] text-sky-300/80">
         {t("about.kicker")}
       </p>
-      <p
-        class="mt-4 text-2xl font-semibold leading-snug text-neutral-100 md:text-3xl md:leading-tight"
-        set:html={renderWithStrong(t("about.summary"), "text-sky-300")}
-      />
-      <p class="mt-5 max-w-xl text-sm leading-relaxed text-neutral-400 md:text-base">
+      <p class="mt-4 text-lg font-semibold leading-relaxed text-neutral-100 md:text-xl">
+        {t("about.summary")}
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-neutral-400 md:text-base">
         {t("about.summaryDetail")}
       </p>
     </article>

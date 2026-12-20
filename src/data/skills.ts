@@ -8,11 +8,20 @@ export type SkillCategory = {
 export const skillCategories: SkillCategory[] = [
   {
     id: "frontend",
-    skills: ["Next", "Astro", "React", "Angular", "Tailwind", "Zustand"],
+    skills: [
+      "React",
+      "Next",
+      "Angular",
+      "Astro",
+      "Tailwind",
+      "TypeScript",
+      "JavaScript",
+      "Zustand",
+    ],
   },
   {
     id: "backend",
-    skills: ["NestJS", "Java", "SpringBoot"],
+    skills: ["NestJS", "FastAPI", "Java", "SpringBoot", "Python"],
   },
   {
     id: "databases",
@@ -20,6 +29,6 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: "tools",
-    skills: ["Python", "FastAPI", "Git", "Github"],
+    skills: ["Git", "Github"],
   },
 ];

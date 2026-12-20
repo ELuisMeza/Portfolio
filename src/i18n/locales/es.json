@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Luis Meza",
-    "description": "Portafolio de Luis Meza — desarrollador web.",
+    "description": "Portafolio de Luis Meza — desarrollador web fullstack con IA aplicada.",
     "copyrightName": "Luis Meza Corilla"
   },
   "sidebar": {
-    "role": "Desarrollador web",
+    "role": "Desarrollador Web Fullstack IA",
     "cv": "Ver CV",
     "photoAlt": "Luis Meza",
     "socialAria": "Redes sociales"
@@ -27,24 +27,24 @@
   "about": {
     "title": "Sobre mí",
     "aria": "Sobre mí",
-    "kicker": "Fullstack",
-    "summary": "Desarrollador **Fullstack** de aplicaciones web modernas, con foco en tiempo real vía WebSockets e integración de IA/RAG.",
-    "summaryDetail": "Construyo productos de punta a punta: interfaces claras, APIs consistentes y sistemas listos para crecer.",
+    "kicker": "Fullstack IA",
+    "summary": "Desarrollador **Fullstack** con más de 2 años en aplicaciones y ERP en producción, con IA aplicada y sistemas en tiempo real.",
+    "summaryDetail": "Trabajo con React, Next.js, NestJS, FastAPI y PostgreSQL, y despliego en AWS y GCP. Construyo agentes conversacionales, RAG y búsqueda vectorial, además de comunicación en tiempo real con WebSockets.",
     "statusLabel": "Ahora",
     "statusRole": "Alticsa",
-    "statusLocation": "Lima, Perú",
+    "statusLocation": "FullStack · Lima, Perú",
     "statusAvailability": "Activo",
     "pillarsTitle": "Enfoque",
-    "pillar1Title": "Frontend UX",
-    "pillar1Text": "Interfaces claras, rápidas y centradas en la experiencia de usuario.",
-    "pillar2Title": "Backend escalable",
-    "pillar2Text": "APIs, datos y lógica de negocio consistentes y mantenibles.",
-    "pillar3Title": "Tiempo real e IA",
-    "pillar3Text": "WebSockets, agentes conversacionales y búsqueda RAG.",
+    "pillar1Title": "Frontend",
+    "pillar1Text": "React, Next.js, Angular, Astro y Tailwind CSS para interfaces en producción.",
+    "pillar2Title": "Backend",
+    "pillar2Text": "NestJS, FastAPI, Spring Boot, WebSockets y PostgreSQL.",
+    "pillar3Title": "IA aplicada",
+    "pillar3Text": "Agentes conversacionales, RAG, embeddings y búsqueda vectorial.",
     "factsTitle": "Datos rápidos",
-    "factExperience": "Experiencia en ERP y producto web",
-    "factEnglish": "Inglés intermedio",
-    "factTeam": "Listo para equipos y proyectos"
+    "factExperience": "Más de 2 años en apps y ERP en producción",
+    "factEnglish": "Inglés intermedio (B2)",
+    "factTeam": "Ingeniería de Sistemas en la UPC (en curso)"
   },
   "experience": {
     "title": "Experiencia",
@@ -62,7 +62,7 @@
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Bases de datos",
-    "tools": "IA y herramientas"
+    "tools": "Herramientas"
   },
   "cta": {
     "aria": "Trabajemos juntos",
@@ -71,7 +71,7 @@
     "phone": "Teléfono",
     "copy": "Copiar email",
     "copied": "¡Copiado!",
-    "text": "Si estás buscando un desarrollador comprometido, con un fuerte enfoque en la responsabilidad y el trabajo en equipo, no dudes en contactarme. Estoy listo para aportar mi pasión y habilidades a tu próximo proyecto."
+    "text": "Si buscas un desarrollador fullstack para aplicaciones en producción, sistemas en tiempo real o funcionalidades con IA, escríbeme. Estoy listo para aportar a tu próximo proyecto."
   },
   "projectCard": {
     "demo": "Demo",

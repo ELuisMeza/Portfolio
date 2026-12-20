@@ -108,7 +108,7 @@ const shared = {
     ],
   },
   vansi: {
-    technologies: ["FastAPI", "Ollama", "MongoDB", "chromaDB", "React", "Anime.js"],
+    technologies: ["FastAPI", "Ollama", "MongoDB", "ChromaDB", "React", "Anime.js"],
     demoURL: "https://github.com/ELuisMeza/vansi_full.git",
     repoURL: "https://github.com/ELuisMeza/vansi_full.git",
     image: "vansi",
@@ -118,21 +118,27 @@ const shared = {
 const byLocale: Record<Locale, Type_Proyect[]> = {
   es: [
     {
+      title: "Vansi",
+      description:
+        "Plataforma web para practicar inglés con un agente conversacional de texto y voz. Incorpora **RAG** (embeddings y búsqueda vectorial en **ChromaDB**) para adaptar las respuestas al nivel CEFR del alumno.",
+      ...shared.vansi,
+    },
+    {
       title: "SHOP.CO",
       description:
-      "Plataforma web de e-commerce que permite a los usuarios registrarse, comprar y vender productos en un entorno colaborativo. Incluye gestión de productos, carritos de compra visibles entre usuarios y procesamiento de pagos integrado mediante la API de PayPal. Arquitectura orientada a transacciones seguras y escalabilidad. n/ n/ **(DESPLEGADO EN VERCEL, USANDO CLOUDINARY PARA EL ALMACENAMIENTO DE IMAGENES Y CONFIGURADO INICIALMENTE LA API DE PAYPAL)**",
+        "Plataforma de comercio electrónico para registrarse, publicar, comprar y vender productos, con carrito y pagos en línea. Backend en **NestJS** con **PayPal API** y modelo relacional en **PostgreSQL**.",
       ...shared.shopCo,
     },
     {
       title: "Pulse",
       description:
-      "Plataforma de mensajería en tiempo real inspirada en Discord, que permite a los usuarios unirse a canales, crear canales públicos y privados, y comunicarse de forma simultánea mediante chat en tiempo real. Construida con WebSockets para baja latencia y eventos en vivo, utilizando Angular en el frontend y una arquitectura backend escalable orientada a colaboración.",
+        "Plataforma de mensajería en tiempo real inspirada en Discord, con canales públicos y privados de baja latencia. Mensajería multi-usuario con **WebSockets** y **Socket.IO**, y frontend en **Angular**.",
       ...shared.pulse,
     },
     {
       title: "Protec",
       description:
-        "Plataforma de tienda tecnológica para cámaras, PCs, accesorios y componentes. El backend está construido con **Java 25** y **Spring Boot**, con persistencia en **PostgreSQL**, y el frontend en **React**. Integra envío de cotizaciones por **WhatsApp**. Arquitectura REST que separa cliente y API, orientada a catálogo de productos y flujo de compra.",
+        "Tienda tecnológica construida con **Java 25**, **Spring Boot**, **PostgreSQL** y **React**, con arquitectura REST y envío automatizado de cotizaciones por **WhatsApp**.",
       ...shared.protec,
     },
     {
@@ -141,30 +147,30 @@ const byLocale: Record<Locale, Type_Proyect[]> = {
         "Sistema de gestión estudiantil que centraliza la administración de estudiantes, cursos, profesores y calificaciones. Implementa un modelo de roles (administrador, profesor y estudiante) con permisos diferenciados, autenticación con Google y un sistema de notificaciones por correo electrónico. Diseñado para optimizar procesos académicos y control institucional.",
       ...shared.learning,
     },
-    {
-      title: "Vansi",
-      description:
-        "Plataforma web para aprender y practicar inglés mediante un agente conversacional con soporte de texto y voz. Los usuarios pueden mantener sesiones de chat guardadas en base de datos, con un tutor que adapta el lenguaje al nivel CEFR del alumno. Incorpora RAG: embeddings de la consulta, búsqueda vectorial en Chroma sobre material de referencia CEFR y inyección de contexto en las instrucciones del modelo para fundamentar reglas y ejemplos sin mezclar niveles. La voz cubre transcripción (Whisper / faster-whisper) y síntesis (Edge TTS). Arquitectura API REST con FastAPI, persistencia en MongoDB y autenticación JWT, orientada a separar cliente (React + Vite) y servicios de IA ejecutados vía Ollama (LLM y modelo de embeddings).",
-         ...shared.vansi,
-    },
   ],
   en: [
     {
+      title: "Vansi",
+      description:
+        "Web platform for practicing English with a text and voice conversational agent. Uses **RAG** (embeddings and vector search in **ChromaDB**) to adapt responses to the learner's CEFR level.",
+      ...shared.vansi,
+    },
+    {
       title: "SHOP.CO",
       description:
-      "E-commerce web platform where users can register, buy, and sell products in a collaborative environment. Includes product management, shared shopping carts across users, and integrated payment processing via the PayPal API. Architecture focused on secure transactions and scalability. n/ n/ **(DEPLOYED ON VERCEL, USING CLOUDINARY FOR IMAGE STORAGE AND INITIAL PAYPAL API SETUP)**",
+        "E-commerce platform for signing up, listing, buying, and selling products, with a cart and online payments. **NestJS** backend with the **PayPal API** and a relational model in **PostgreSQL**.",
       ...shared.shopCo,
     },
     {
       title: "Pulse",
       description:
-      "Real-time messaging platform inspired by Discord: users can join channels, create public and private channels, and chat simultaneously. Built with WebSockets for low latency and live events, Angular on the frontend, and a scalable backend architecture focused on collaboration.",
+        "Discord-inspired real-time messaging platform with low-latency public and private channels. Multi-user messaging with **WebSockets** and **Socket.IO**, and an **Angular** frontend.",
       ...shared.pulse,
     },
     {
       title: "Protec",
       description:
-        "Tech store platform for cameras, PCs, accessories, and components. The backend is built with **Java 25** and **Spring Boot**, persistence in **PostgreSQL**, and a **React** frontend. Includes **WhatsApp** messaging to send quotes. REST architecture that splits client and API, focused on product catalog and the purchase flow.",
+        "Tech store built with **Java 25**, **Spring Boot**, **PostgreSQL**, and **React**, with a REST architecture and automated **WhatsApp** quote delivery.",
       ...shared.protec,
     },
     {
@@ -172,12 +178,6 @@ const byLocale: Record<Locale, Type_Proyect[]> = {
       description:
         "Student management system that centralizes students, courses, teachers, and grades. Role-based access (admin, teacher, student) with differentiated permissions, Google authentication, and email notifications—designed to streamline academic workflows and institutional oversight.",
       ...shared.learning,
-    },
-    {
-      title: "Vansi",
-      description:
-        "A web platform for learning and practicing English using a conversational agent with text and voice support. Users can maintain chat sessions saved in a database, with a tutor who adapts the language to the student's CEFR level. It incorporates RAG: query embeddings, vector search in Chroma on CEFR reference material, and context injection into model instructions to substantiate rules and examples without mixing levels. Voice support includes transcription (Whisper/Faster-Whisper) and synthesis (Edge TTS). The REST API architecture uses FastAPI, MongoDB persistence, and JWT authentication, and is designed to separate the client (React + Vite) from AI services executed via Ollama (LLM and embedding model).",
-        ...shared.vansi,
     },
   ],
 };

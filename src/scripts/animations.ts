@@ -73,35 +73,6 @@ function initScrollProgress() {
   });
 }
 
-function initProjects() {
-  const section = document.querySelector<HTMLElement>("[data-projects]");
-  const track = section?.querySelector<HTMLElement>("[data-projects-track]");
-  const progress = section?.querySelector<HTMLElement>(
-    "[data-projects-progress]",
-  );
-  if (!section || !track) return;
-
-  gsap.matchMedia().add("(min-width: 1024px)", () => {
-    const distance = () => track.scrollWidth - window.innerWidth;
-
-    gsap.to(track, {
-      x: () => -distance(),
-      ease: "none",
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: () => `+=${distance()}`,
-        pin: true,
-        scrub: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          if (progress) gsap.set(progress, { scaleX: self.progress });
-        },
-      },
-    });
-  });
-}
-
 function initStackCards() {
   const cards = gsap.utils.toArray<HTMLElement>("[data-stack-card]");
 
@@ -124,66 +95,37 @@ function initStackCards() {
   });
 }
 
-function splitWords(root: HTMLElement) {
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  const textNodes: Text[] = [];
-  while (walker.nextNode()) textNodes.push(walker.currentNode as Text);
+function revealElements(elements: HTMLElement[], stagger = 0) {
+  if (elements.length === 0) return;
 
-  textNodes.forEach((node) => {
-    const fragment = document.createDocumentFragment();
-    (node.textContent ?? "").split(/(\s+)/).forEach((part) => {
-      if (!part) return;
-      if (/^\s+$/.test(part)) {
-        fragment.append(part);
-        return;
-      }
-      const word = document.createElement("span");
-      word.dataset.word = "";
-      word.textContent = part;
-      fragment.append(word);
-    });
-    node.replaceWith(fragment);
-  });
-
-  return root.querySelectorAll<HTMLElement>("[data-word]");
-}
-
-function initWordReveal() {
-  document
-    .querySelectorAll<HTMLElement>("[data-reveal-words]")
-    .forEach((root) => {
-      gsap.fromTo(
-        splitWords(root),
-        { opacity: 0.15 },
-        {
-          opacity: 1,
-          stagger: 0.1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top 80%",
-            end: "bottom 45%",
-            scrub: true,
-          },
-        },
-      );
-    });
+  gsap.fromTo(
+    elements,
+    { opacity: 0, y: 24 },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 0.55,
+      stagger,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: elements[0],
+        start: "top 88%",
+        once: true,
+      },
+    },
+  );
 }
 
 function initReveal() {
+  document.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>("[data-reveal]"));
+    revealElements(items, 0.08);
+  });
+
   gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
-    gsap.fromTo(
-      element,
-      { opacity: 0, y: 40 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: { trigger: element, start: "top 88%", once: true },
-      },
-    );
+    if (element.closest("[data-reveal-group]")) return;
+    revealElements([element]);
   });
 }
 
@@ -291,10 +233,8 @@ export function initAnimations() {
   const lenis = initSmoothScroll();
   initModalScrollLock(lenis);
 
-  initProjects();
   initHero();
   initScrollProgress();
-  initWordReveal();
   initStackCards();
   initReveal();
   initDrawIcons();

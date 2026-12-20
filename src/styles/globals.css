@@ -1,4 +1,3 @@
-
 .resalt-text{
     @apply bg-[#e5e5e5] text-gray-950 px-1 rounded-md
 }
@@ -24,26 +23,13 @@
     opacity: 1;
 }
 
-@keyframes marquee {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        transform: translateX(-50%);
-    }
+.skill-grid:has(.skill-pill:hover) .skill-pill {
+    opacity: 0.55;
 }
 
-.marquee-track {
-    animation: marquee var(--marquee-duration, 40s) linear infinite;
-    animation-direction: var(--marquee-direction, normal);
-}
-
-.marquee:hover .marquee-track {
-    animation-play-state: paused;
-}
-
-.marquee {
-    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+.skill-grid:has(.skill-pill:hover) .skill-category:hover .skill-pill,
+.skill-pill:hover {
+    opacity: 1;
 }
 
 @keyframes scroll-cue {
@@ -74,7 +60,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .marquee-track,
     .scroll-cue,
     .group:hover .icon-wiggle {
         animation: none;

@@ -1,5 +1,5 @@
 ---
-import { all_skills } from "../data/skills";
+import { skillCategories } from "../data/skills";
 import type { Locale } from "../i18n/types";
 import { getT } from "../i18n/server";
 import SectionHeading from "./SectionHeading.astro";
@@ -10,45 +10,48 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getT(locale);
-const half = Math.ceil(all_skills.length / 2);
-const rows = [all_skills.slice(0, half), all_skills.slice(half)];
+
+const categoryLabel = {
+  frontend: t("skills.frontend"),
+  backend: t("skills.backend"),
+  databases: t("skills.databases"),
+  tools: t("skills.tools"),
+} as const;
 ---
 
 <section
   id="habilidades"
   aria-label={t("skills.aria")}
-  class="relative z-10 py-24 md:py-32"
+  class="relative z-10 mx-auto max-w-6xl px-6 py-24 md:px-12 md:py-32"
 >
-  <div class="mx-auto max-w-6xl px-6 md:px-12">
-    <SectionHeading index="04" title={t("skills.title")} />
-  </div>
+  <SectionHeading index="04" title={t("skills.title")} />
 
-  <div data-reveal class="flex flex-col gap-4">
+  <div data-reveal-group class="skill-grid grid gap-4 md:grid-cols-2">
     {
-      rows.map((row, rowIndex) => (
-        <div
-          class="marquee overflow-hidden"
-          style={`--marquee-direction: ${rowIndex % 2 === 0 ? "normal" : "reverse"}`}
+      skillCategories.map((category) => (
+        <article
+          data-reveal
+          data-spotlight
+          class="skill-category spotlight group relative overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/80 p-6 backdrop-blur-xl transition-colors duration-300 hover:border-white/25"
         >
-          <ul class="marquee-track flex w-max">
-            {[...row, ...row].map((skill, index) => {
-              const isClone = index >= row.length;
-              return (
-                <li
-                  aria-hidden={isClone ? "true" : undefined}
-                  class="group mr-4 flex w-36 shrink-0 flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-6 transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.07]"
-                >
+          <h3 class="font-mono text-xs uppercase tracking-[0.25em] text-sky-300/80">
+            {categoryLabel[category.id]}
+          </h3>
+          <ul class="mt-5 flex flex-wrap gap-3">
+            {category.skills.map((skill) => (
+              <li>
+                <div class="skill-pill flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-neutral-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-white/[0.08]">
                   <img
                     src={`/icons/tools/${skill}.svg`}
-                    alt={isClone ? "" : skill}
-                    class="h-12 w-12 transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:rotate-[8deg] group-hover:scale-110"
+                    alt=""
+                    class="h-5 w-5"
                   />
-                  <span class="text-sm text-neutral-300">{skill}</span>
-                </li>
-              );
-            })}
+                  <span>{skill}</span>
+                </div>
+              </li>
+            ))}
           </ul>
-        </div>
+        </article>
       ))
     }
   </div>

@@ -166,17 +166,34 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({
                   </div>
 
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-2xl font-bold text-neutral-50">
-                      {project.title}
-                    </h3>
+                    <div>
+                      <h3 className="text-2xl font-bold text-neutral-50">
+                        {project.title}
+                      </h3>
+                      {project.subtitle && (
+                        <p className="mt-1 text-sm text-sky-300/80">
+                          {project.subtitle}
+                        </p>
+                      )}
+                    </div>
                     <span className="font-mono text-xs text-neutral-500">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
-                  <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-neutral-400">
+                  <p className="mt-3 text-sm leading-relaxed text-neutral-400">
                     <FormattedDescription text={project.description} />
                   </p>
+                  {project.highlights && project.highlights.length > 0 && (
+                    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-neutral-400">
+                      {project.highlights.map((highlight) => (
+                        <li key={highlight} className="flex gap-3">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
                   {project.technologies.length > 0 && (
                     <ul

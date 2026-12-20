@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Luis Meza",
-    "description": "Luis Meza's portfolio — web developer.",
+    "description": "Fullstack Web Developer with 2+ years of experience building production web applications and ERP systems using React, Next.js, NestJS, FastAPI, PostgreSQL, and cloud deployments on AWS and GCP.",
     "copyrightName": "Luis Meza Corilla"
   },
   "sidebar": {
-    "role": "Web developer",
+    "role": "Fullstack AI Developer",
     "cv": "View CV",
     "photoAlt": "Luis Meza",
     "socialAria": "Social media"
@@ -26,7 +26,7 @@
   "about": {
     "title": "About me",
     "aria": "About me",
-    "summary": "I'm a **Full-stack** developer building modern web apps end to end: clear interfaces, consistent APIs, and **real-time** features with WebSockets and **AI/RAG** integration. I'm driven by building useful products and growing alongside teams that care about quality."
+    "summary": "**Fullstack** Web Developer with 2+ years of experience building production web applications and ERP systems using React, Next.js, NestJS, FastAPI, PostgreSQL, and cloud deployments on AWS and GCP. Experienced in building applied **AI** features (conversational agents, RAG, embeddings, and vector search) and **real-time** systems with WebSockets."
   },
   "experience": {
     "title": "Experience",
@@ -41,10 +41,15 @@
   "skills": {
     "title": "Skills",
     "aria": "My skills",
+    "languages": "Programming",
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Databases",
-    "tools": "AI & Tools"
+    "ai": "AI / ML",
+    "tools": "DevOps / Tools",
+    "spoken": "Languages",
+    "spokenEs": "Spanish (Native)",
+    "spokenEn": "English (Intermediate – B2)"
   },
   "cta": {
     "aria": "Work together",

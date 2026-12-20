@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Luis Meza",
-    "description": "Portafolio de Luis Meza — desarrollador web.",
+    "description": "Desarrollador Web Fullstack con más de 2 años de experiencia en aplicaciones y sistemas ERP en producción con React, Next.js, NestJS, FastAPI, PostgreSQL y despliegues en AWS y GCP.",
     "copyrightName": "Luis Meza Corilla"
   },
   "sidebar": {
-    "role": "Desarrollador web",
+    "role": "Desarrollador Fullstack IA",
     "cv": "Ver CV",
     "photoAlt": "Luis Meza",
     "socialAria": "Redes sociales"
@@ -26,7 +26,7 @@
   "about": {
     "title": "Sobre mí",
     "aria": "Sobre mí",
-    "summary": "Soy desarrollador **Fullstack** y construyo aplicaciones web modernas de punta a punta: interfaces claras, APIs consistentes y funcionalidades en **tiempo real** con WebSockets e integración de **IA/RAG**. Me motiva crear productos útiles y crecer junto a equipos que cuidan la calidad."
+    "summary": "Desarrollador Web **Fullstack** con más de 2 años de experiencia en aplicaciones y sistemas ERP en producción con React, Next.js, NestJS, FastAPI, PostgreSQL y despliegues en AWS y GCP. Experiencia construyendo funcionalidades con **IA** aplicada (agentes conversacionales, RAG, embeddings y búsqueda vectorial) y sistemas en **tiempo real** con WebSockets."
   },
   "experience": {
     "title": "Experiencia",
@@ -41,10 +41,15 @@
   "skills": {
     "title": "Habilidades",
     "aria": "Mis habilidades",
+    "languages": "Lenguajes",
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Bases de datos",
-    "tools": "IA y herramientas"
+    "ai": "IA / ML",
+    "tools": "DevOps / Tools",
+    "spoken": "Idiomas",
+    "spokenEs": "Español (nativo)",
+    "spokenEn": "Inglés (intermedio – B2)"
   },
   "cta": {
     "aria": "Trabajemos juntos",

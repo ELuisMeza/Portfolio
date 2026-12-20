@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Luis Meza",
-    "description": "Portafolio de Luis Meza — desarrollador web.",
+    "description": "Desarrollador Web Fullstack con más de 2 años de experiencia en aplicaciones y sistemas ERP en producción con React, Next.js, NestJS, FastAPI, PostgreSQL y despliegues en AWS y GCP.",
     "copyrightName": "Luis Meza Corilla"
   },
   "sidebar": {
-    "role": "Desarrollador web",
+    "role": "Desarrollador Fullstack IA",
     "cv": "Ver CV",
     "photoAlt": "Luis Meza",
     "socialAria": "Redes sociales"
@@ -27,24 +27,24 @@
   "about": {
     "title": "Sobre mí",
     "aria": "Sobre mí",
-    "kicker": "Fullstack",
-    "summary": "Desarrollador **Fullstack** de aplicaciones web modernas, con foco en tiempo real vía WebSockets e integración de IA/RAG.",
-    "summaryDetail": "Construyo productos de punta a punta: interfaces claras, APIs consistentes y sistemas listos para crecer.",
+    "kicker": "Perfil profesional",
+    "summary": "Desarrollador Web Fullstack con más de 2 años de experiencia en aplicaciones y sistemas ERP en producción con React, Next.js, NestJS, FastAPI, PostgreSQL y despliegues en AWS y GCP.",
+    "summaryDetail": "Experiencia construyendo funcionalidades con IA aplicada (agentes conversacionales, RAG, embeddings y búsqueda vectorial) y sistemas en tiempo real con WebSockets. Inglés intermedio (B2).",
     "statusLabel": "Ahora",
     "statusRole": "Alticsa",
-    "statusLocation": "Lima, Perú",
-    "statusAvailability": "Activo",
-    "pillarsTitle": "Enfoque",
-    "pillar1Title": "Frontend UX",
-    "pillar1Text": "Interfaces claras, rápidas y centradas en la experiencia de usuario.",
-    "pillar2Title": "Backend escalable",
-    "pillar2Text": "APIs, datos y lógica de negocio consistentes y mantenibles.",
-    "pillar3Title": "Tiempo real e IA",
-    "pillar3Text": "WebSockets, agentes conversacionales y búsqueda RAG.",
-    "factsTitle": "Datos rápidos",
-    "factExperience": "Experiencia en ERP y producto web",
-    "factEnglish": "Inglés intermedio",
-    "factTeam": "Listo para equipos y proyectos"
+    "statusLocation": "FullStack · Lima, Perú",
+    "statusAvailability": "Actualidad",
+    "pillarsTitle": "Habilidades técnicas",
+    "pillar1Title": "Frontend",
+    "pillar1Text": "React · Next.js · Angular · Astro · Tailwind CSS",
+    "pillar2Title": "Backend",
+    "pillar2Text": "NestJS · FastAPI · Node.js · Spring Boot · WebSockets (Socket.IO)",
+    "pillar3Title": "IA / ML",
+    "pillar3Text": "Ollama · RAG · Embeddings",
+    "factsTitle": "Educación e idiomas",
+    "factExperience": "Ingeniería de Sistemas",
+    "factEnglish": "Universidad Peruana de Ciencias Aplicadas – Lima, Perú (cursando)",
+    "factTeam": "Español (nativo) · Inglés (intermedio – B2)"
   },
   "experience": {
     "title": "Experiencia",
@@ -59,10 +59,15 @@
   "skills": {
     "title": "Habilidades",
     "aria": "Mis habilidades",
+    "languages": "Lenguajes",
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Bases de datos",
-    "tools": "IA y herramientas"
+    "ai": "IA / ML",
+    "tools": "DevOps / Tools",
+    "spoken": "Idiomas",
+    "spokenEs": "Español (nativo)",
+    "spokenEn": "Inglés (intermedio – B2)"
   },
   "cta": {
     "aria": "Trabajemos juntos",

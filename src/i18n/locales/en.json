@@ -16,8 +16,7 @@
   },
   "hero": {
     "greeting": "Hi, I'm",
-    "scroll": "Scroll",
-    "avatarAlt": "Illustrated avatar of Luis Meza that follows the cursor"
+    "scroll": "Scroll"
   },
   "language": {
     "label": "Language",
@@ -27,24 +26,7 @@
   "about": {
     "title": "About me",
     "aria": "About me",
-    "kicker": "Full-stack",
-    "summary": "**Full-stack** developer of modern web apps, focused on real-time WebSockets and AI/RAG integration.",
-    "summaryDetail": "I build products end to end: clear interfaces, consistent APIs, and systems ready to grow.",
-    "statusLabel": "Now",
-    "statusRole": "Alticsa",
-    "statusLocation": "Lima, Peru",
-    "statusAvailability": "Active",
-    "pillarsTitle": "Focus",
-    "pillar1Title": "Frontend UX",
-    "pillar1Text": "Clear, fast interfaces centered on the user experience.",
-    "pillar2Title": "Scalable backend",
-    "pillar2Text": "Consistent, maintainable APIs, data, and business logic.",
-    "pillar3Title": "Real-time & AI",
-    "pillar3Text": "WebSockets, conversational agents, and RAG search.",
-    "factsTitle": "Quick facts",
-    "factExperience": "Experience in ERP and web products",
-    "factEnglish": "Intermediate English",
-    "factTeam": "Ready for teams and projects"
+    "summary": "I'm a **Full-stack** developer building modern web apps end to end: clear interfaces, consistent APIs, and **real-time** features with WebSockets and **AI/RAG** integration. I'm driven by building useful products and growing alongside teams that care about quality."
   },
   "experience": {
     "title": "Experience",
@@ -86,8 +68,6 @@
     "prevAria": "Previous image",
     "nextAria": "Next image",
     "goToPrefix": "Go to image",
-    "prev": "← Previous",
-    "next": "Next →",
     "defaultAlt": "Carousel image"
   }
 }

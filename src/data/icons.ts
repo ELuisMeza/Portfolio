@@ -23,6 +23,9 @@ export const icons = {
   check: ["M5 12l5 5l10 -10"],
   "arrow-up-right": ["M17 7l-10 10", "M8 7l9 0l0 9"],
   "arrow-down": ["M12 5l0 14", "M18 13l-6 6", "M6 13l6 6"],
+  "chevron-left": ["M15 6l-6 6l6 6"],
+  "chevron-right": ["M9 6l6 6l-6 6"],
+  x: ["M18 6l-12 12", "M6 6l12 12"],
   download: [
     "M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2",
     "M7 11l5 5l5 -5",

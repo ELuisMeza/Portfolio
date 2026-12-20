@@ -16,8 +16,7 @@
   },
   "hero": {
     "greeting": "Hola, soy",
-    "scroll": "Desliza",
-    "avatarAlt": "Avatar ilustrado de Luis Meza que sigue el cursor"
+    "scroll": "Desliza"
   },
   "language": {
     "label": "Idioma",
@@ -27,24 +26,7 @@
   "about": {
     "title": "Sobre mí",
     "aria": "Sobre mí",
-    "kicker": "Fullstack",
-    "summary": "Desarrollador **Fullstack** de aplicaciones web modernas, con foco en tiempo real vía WebSockets e integración de IA/RAG.",
-    "summaryDetail": "Construyo productos de punta a punta: interfaces claras, APIs consistentes y sistemas listos para crecer.",
-    "statusLabel": "Ahora",
-    "statusRole": "Alticsa",
-    "statusLocation": "Lima, Perú",
-    "statusAvailability": "Activo",
-    "pillarsTitle": "Enfoque",
-    "pillar1Title": "Frontend UX",
-    "pillar1Text": "Interfaces claras, rápidas y centradas en la experiencia de usuario.",
-    "pillar2Title": "Backend escalable",
-    "pillar2Text": "APIs, datos y lógica de negocio consistentes y mantenibles.",
-    "pillar3Title": "Tiempo real e IA",
-    "pillar3Text": "WebSockets, agentes conversacionales y búsqueda RAG.",
-    "factsTitle": "Datos rápidos",
-    "factExperience": "Experiencia en ERP y producto web",
-    "factEnglish": "Inglés intermedio",
-    "factTeam": "Listo para equipos y proyectos"
+    "summary": "Soy desarrollador **Fullstack** y construyo aplicaciones web modernas de punta a punta: interfaces claras, APIs consistentes y funcionalidades en **tiempo real** con WebSockets e integración de **IA/RAG**. Me motiva crear productos útiles y crecer junto a equipos que cuidan la calidad."
   },
   "experience": {
     "title": "Experiencia",
@@ -86,8 +68,6 @@
     "prevAria": "Imagen anterior",
     "nextAria": "Siguiente imagen",
     "goToPrefix": "Ir a imagen",
-    "prev": "← Anterior",
-    "next": "Siguiente →",
     "defaultAlt": "Imagen del carrusel"
   }
 }

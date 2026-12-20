@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CarouselImages, type CarouselLabels } from "./CarrouselIamges";
-import { icons, type IconName } from "../data/icons";
+import { SvgIcon as Icon } from "./SvgIcon";
 import { cn } from "../utils/cn";
 import type { Type_Proyect } from "../data/proyects";
 
@@ -40,26 +40,6 @@ function FormattedDescription({ text }: { text: string }) {
         </React.Fragment>
       ))}
     </>
-  );
-}
-
-function Icon({ name, className }: { name: IconName; className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      {icons[name].map((d) => (
-        <path key={d} d={d} />
-      ))}
-    </svg>
   );
 }
 
@@ -308,29 +288,38 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({
             {galleryIndex !== null && galleryImages.length > 0 && (
               <motion.div
                 data-lenis-prevent
+                role="dialog"
+                aria-modal="true"
+                aria-label={galleryProject?.title}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm"
-                onClick={() => setGalleryIndex(null)}
+                className="fixed inset-0 z-[100] flex h-[100svh] flex-col bg-black/90 backdrop-blur-md"
               >
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
-                  className="relative w-full max-w-4xl px-4"
-                  onClick={(event) => event.stopPropagation()}
-                >
+                <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-8 md:py-5">
+                  <p className="truncate text-lg font-semibold text-neutral-100 md:text-xl">
+                    {galleryProject?.title}
+                  </p>
                   <button
                     type="button"
+                    autoFocus
                     onClick={() => setGalleryIndex(null)}
-                    className="absolute -top-10 right-2 rounded-full bg-neutral-900 px-3 py-1 text-sm text-neutral-200 transition-colors duration-200 hover:bg-neutral-800"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-neutral-200 transition-colors duration-200 hover:bg-white/10"
                     aria-label={labels.closeModalAria}
                   >
                     {labels.close}
+                    <Icon name="x" className="h-4 w-4" />
                   </button>
+                </div>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.97, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97, y: 16 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                  className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 px-2 pb-4 md:px-8 md:pb-6"
+                >
                   <CarouselImages
+                    key={galleryProject?.title}
                     images={galleryImages}
                     alt={galleryProject?.title}
                     labels={carouselLabels}

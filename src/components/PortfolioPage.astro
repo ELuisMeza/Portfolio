@@ -8,6 +8,7 @@ import Proyects from "../components/Proyects.astro";
 import Habilidades from "../components/Habilidades.astro";
 import Experience from "../components/Experience.astro";
 import Contact from "../components/Contact.astro";
+import Mascot from "../components/Mascot";
 import type { Locale } from "../i18n/types";
 import { getT } from "../i18n/server";
 
@@ -32,6 +33,7 @@ const t = getT(locale);
     </div>
   </div>
   <Navbar locale={locale} />
+  <Mascot client:load />
   <main id="content">
     <Hero locale={locale} />
     <Description locale={locale} />

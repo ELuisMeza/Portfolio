@@ -1,14 +1,22 @@
 {
   "meta": {
     "title": "Luis Meza",
-    "description": "Luis Meza's portfolio — web developer.",
+    "description": "Fullstack Web Developer with 2+ years of experience building production web applications and ERP systems using React, Next.js, NestJS, FastAPI, PostgreSQL, and cloud deployments on AWS and GCP.",
     "copyrightName": "Luis Meza Corilla"
   },
   "sidebar": {
-    "role": "Web developer",
-    "cv": "Ver CV",
+    "role": "Fullstack AI Developer",
+    "cv": "View CV",
     "photoAlt": "Luis Meza",
     "socialAria": "Social media"
+  },
+  "nav": {
+    "aria": "Main navigation",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "scroll": "Scroll"
   },
   "language": {
     "label": "Language",
@@ -18,9 +26,7 @@
   "about": {
     "title": "About me",
     "aria": "About me",
-    "p1": "I'm Luis, **Full-stack developer** with experience in end-to-end web application development. On the frontend, I work with modern technologies to create clear, functional, and high-performing interfaces, always prioritizing the user experience.",
-    "p2": "On the backend, I develop and maintain business logic, working with relational databases and complex multi-table structures, ensuring system consistency, efficiency, and scalability. ",
-    "p3": "I have an **intermediate level of English** and am characterized by responsibility, punctuality, and a results-oriented approach. I value teamwork, effective communication, and a commitment to quality in every project I undertake."
+    "summary": "**Fullstack** Web Developer with 2+ years of experience building production web applications and ERP systems using React, Next.js, NestJS, FastAPI, PostgreSQL, and cloud deployments on AWS and GCP. Experienced in building applied **AI** features (conversational agents, RAG, embeddings, and vector search) and **real-time** systems with WebSockets."
   },
   "experience": {
     "title": "Experience",
@@ -28,19 +34,36 @@
   },
   "projects": {
     "title": "Projects",
-    "aria": "Projects"
+    "aria": "Projects",
+    "hint": "Scroll through each project; the preview updates as you go",
+    "previewAria": "Preview of the active project"
   },
   "skills": {
     "title": "Skills",
-    "aria": "My skills"
+    "aria": "My skills",
+    "languages": "Programming",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "databases": "Databases",
+    "ai": "AI / ML",
+    "tools": "DevOps / Tools",
+    "spoken": "Languages",
+    "spokenEs": "Spanish (Native)",
+    "spokenEn": "English (Intermediate – B2)"
   },
   "cta": {
     "aria": "Work together",
+    "title": "Shall we work together?",
+    "email": "Email",
+    "phone": "Phone",
+    "copy": "Copy email",
+    "copied": "Copied!",
     "text": "If you're looking for a committed developer with a strong sense of responsibility and teamwork, feel free to reach out. I'm ready to bring my passion and skills to your next project."
   },
   "projectCard": {
     "demo": "Demo",
     "repository": "Repository",
+    "gallery": "View gallery",
     "close": "Close",
     "closeModalAria": "Close dialog",
     "technologiesAria": "Technologies used"
@@ -50,8 +73,6 @@
     "prevAria": "Previous image",
     "nextAria": "Next image",
     "goToPrefix": "Go to image",
-    "prev": "← Previous",
-    "next": "Next →",
     "defaultAlt": "Carousel image"
   }
 }

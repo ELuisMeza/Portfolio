@@ -1,0 +1,114 @@
+---
+import { social_networks } from "../data/socials";
+import type { Locale } from "../i18n/types";
+import { getT } from "../i18n/server";
+import Icon from "./Icon.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getT(locale);
+const cvHref = locale === "en" ? "/CV_Luis_Meza_EN.pdf" : "/CV_Luis_Meza.pdf";
+const email = "ednilsonluis.11@gmail.com";
+const phone = "+51 924 188 553";
+
+const cardClass =
+  "spotlight group relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/80 p-6 backdrop-blur-xl transition-colors duration-300 hover:border-white/25";
+---
+
+<section
+  id="work-together"
+  aria-label={t("cta.aria")}
+  class="relative z-10 mx-auto max-w-6xl px-6 py-24 md:px-12 md:py-32"
+>
+  <SectionHeading index="05" title={t("cta.title")} />
+
+  <div class="grid gap-4 md:grid-cols-6">
+    <div
+      data-reveal
+      data-spotlight
+      class:list={[cardClass, "gap-10 p-8 md:col-span-3 md:row-span-2"]}
+    >
+      <p class="text-xl font-medium leading-snug text-neutral-200 md:text-2xl">
+        {t("cta.text")}
+      </p>
+      <a
+        data-magnetic
+        href={cvHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex w-fit items-center gap-2 rounded-full bg-neutral-100 px-6 py-3 text-sm font-semibold text-neutral-900 transition-colors hover:bg-white"
+      >
+        <Icon name="download" draw class="h-5 w-5" />
+        {t("sidebar.cv")}
+      </a>
+    </div>
+
+    <div data-reveal data-spotlight class:list={[cardClass, "md:col-span-3"]}>
+      <div class="flex items-center gap-3 text-sm text-neutral-400">
+        <Icon name="mail" draw class="h-6 w-6 text-sky-300" />
+        {t("cta.email")}
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <a
+          href={`mailto:${email}`}
+          class="break-all text-lg font-semibold text-neutral-100 transition-colors hover:text-sky-300"
+        >
+          {email}
+        </a>
+        <button
+          type="button"
+          data-copy={email}
+          data-copied-label={t("cta.copied")}
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs text-neutral-200 transition-colors hover:bg-white/10"
+        >
+          <span data-copy-icon="copy"><Icon name="copy" class="h-4 w-4" /></span>
+          <span data-copy-icon="check" class="hidden text-green-400">
+            <Icon name="check" draw class="h-4 w-4" />
+          </span>
+          <span data-copy-label>{t("cta.copy")}</span>
+        </button>
+      </div>
+    </div>
+
+    <a
+      data-reveal
+      data-spotlight
+      href={`tel:${phone.replaceAll(" ", "")}`}
+      class:list={[cardClass, "md:col-span-1"]}
+    >
+      <Icon name="phone" draw class="icon-wiggle h-7 w-7 text-sky-300" />
+      <div class="flex flex-col text-sm">
+        <span class="text-neutral-400">{t("cta.phone")}</span>
+        <span class="font-medium text-neutral-100">{phone}</span>
+      </div>
+    </a>
+
+    {
+      social_networks.map((social) => (
+        <a
+          data-reveal
+          data-spotlight
+          href={social.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class:list={[cardClass, "md:col-span-1"]}
+        >
+          <div class="flex items-start justify-between">
+            <Icon name={social.name} draw class="h-7 w-7" />
+            <Icon
+              name="arrow-up-right"
+              class="h-5 w-5 text-neutral-500 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-neutral-100"
+            />
+          </div>
+          <span class="text-sm font-medium capitalize text-neutral-300">
+            {social.name}
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</section>

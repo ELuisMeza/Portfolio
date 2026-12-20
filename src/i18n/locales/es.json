@@ -1,14 +1,22 @@
 {
   "meta": {
     "title": "Luis Meza",
-    "description": "Portafolio de Luis Meza — desarrollador web.",
+    "description": "Desarrollador Web Fullstack con más de 2 años de experiencia en aplicaciones y sistemas ERP en producción con React, Next.js, NestJS, FastAPI, PostgreSQL y despliegues en AWS y GCP.",
     "copyrightName": "Luis Meza Corilla"
   },
   "sidebar": {
-    "role": "Desarrollador web",
+    "role": "Desarrollador Fullstack IA",
     "cv": "Ver CV",
     "photoAlt": "Luis Meza",
     "socialAria": "Redes sociales"
+  },
+  "nav": {
+    "aria": "Navegación principal",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "greeting": "Hola, soy",
+    "scroll": "Desliza"
   },
   "language": {
     "label": "Idioma",
@@ -18,9 +26,7 @@
   "about": {
     "title": "Sobre mí",
     "aria": "Sobre mí",
-    "p1": "Soy Luis, **Desarrollador Fullstack** con experiencia en el desarrollo de aplicaciones web de principio a fin. En el frontend trabajo con tecnologías modernas para crear interfaces claras, funcionales y con buen rendimiento, priorizando siempre la experiencia del usuario.",
-    "p2": "En el backend desarrollo y mantengo la lógica de negocio, trabajando con bases de datos relacionales y estructuras complejas de múltiples tablas, asegurando consistencia, eficiencia y escalabilidad en los sistemas.",
-    "p3": "Cuento con nivel **intermedio de inglés** y me caracterizo por la responsabilidad, puntualidad y orientación a resultados. Valoro el trabajo en equipo, la comunicación efectiva y el compromiso con la calidad en cada proyecto en el que participo."
+    "summary": "Desarrollador Web **Fullstack** con más de 2 años de experiencia en aplicaciones y sistemas ERP en producción con React, Next.js, NestJS, FastAPI, PostgreSQL y despliegues en AWS y GCP. Experiencia construyendo funcionalidades con **IA** aplicada (agentes conversacionales, RAG, embeddings y búsqueda vectorial) y sistemas en **tiempo real** con WebSockets."
   },
   "experience": {
     "title": "Experiencia",
@@ -28,19 +34,36 @@
   },
   "projects": {
     "title": "Proyectos",
-    "aria": "Proyectos"
+    "aria": "Proyectos",
+    "hint": "Recorre cada proyecto; la vista previa se actualiza al avanzar",
+    "previewAria": "Vista previa del proyecto activo"
   },
   "skills": {
     "title": "Habilidades",
-    "aria": "Mis habilidades"
+    "aria": "Mis habilidades",
+    "languages": "Lenguajes",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "databases": "Bases de datos",
+    "ai": "IA / ML",
+    "tools": "DevOps / Tools",
+    "spoken": "Idiomas",
+    "spokenEs": "Español (nativo)",
+    "spokenEn": "Inglés (intermedio – B2)"
   },
   "cta": {
     "aria": "Trabajemos juntos",
+    "title": "¿Trabajamos juntos?",
+    "email": "Email",
+    "phone": "Teléfono",
+    "copy": "Copiar email",
+    "copied": "¡Copiado!",
     "text": "Si estás buscando un desarrollador comprometido, con un fuerte enfoque en la responsabilidad y el trabajo en equipo, no dudes en contactarme. Estoy listo para aportar mi pasión y habilidades a tu próximo proyecto."
   },
   "projectCard": {
     "demo": "Demo",
     "repository": "Repositorio",
+    "gallery": "Ver galería",
     "close": "Cerrar",
     "closeModalAria": "Cerrar modal",
     "technologiesAria": "Tecnologías usadas"
@@ -50,8 +73,6 @@
     "prevAria": "Imagen anterior",
     "nextAria": "Siguiente imagen",
     "goToPrefix": "Ir a imagen",
-    "prev": "← Anterior",
-    "next": "Siguiente →",
     "defaultAlt": "Imagen del carrusel"
   }
 }

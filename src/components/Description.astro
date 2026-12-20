@@ -1,8 +1,8 @@
 ---
-import "../styles/globals.css";
 import type { Locale } from "../i18n/types";
 import { getT } from "../i18n/server";
 import { renderWithStrong } from "../utils/transformStrong";
+import SectionHeading from "./SectionHeading.astro";
 
 interface Props {
   locale: Locale;
@@ -12,17 +12,31 @@ const { locale } = Astro.props;
 const t = getT(locale);
 ---
 
-<section id="about" aria-label={t("about.aria")}>
-  <div class="sticky top-0 z-30 w-screen py-3 backdrop-blur-xl lg:hidden">
-    <h2 class="text-lg font-bold uppercase tracking-widest text-neutral-200">
-      {t("about.title")}
-    </h2>
+<section
+  id="about"
+  aria-label={t("about.aria")}
+  class="relative z-10 mx-auto max-w-6xl px-6 py-24 md:px-12 md:py-32"
+>
+  <SectionHeading index="01" title={t("about.title")} />
+
+  <div
+    class="grid items-center gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16"
+  >
+    <div
+      aria-hidden="true"
+      class="relative mx-auto aspect-square w-48 md:w-full md:max-w-xs"
+    >
+      <div
+        class="absolute inset-[15%] rounded-full bg-gradient-to-br from-sky-400/15 via-indigo-400/10 to-fuchsia-400/10 blur-2xl"
+      >
+      </div>
+      <div data-mascot-slot class="absolute inset-0"></div>
+    </div>
+
+    <p
+      data-reveal
+      class="text-xl leading-relaxed text-neutral-300 md:text-2xl md:leading-relaxed"
+      set:html={renderWithStrong(t("about.summary"), "font-semibold text-sky-300")}
+    />
   </div>
-  <p class="text-sm leading-relaxed lg:leading-[1.75]">
-    <span set:html={renderWithStrong(t("about.p1"), "resalt-text")} />
-    <br />
-    <span set:html={renderWithStrong(t("about.p2"), "resalt-text")} />
-    <br />
-    <span set:html={renderWithStrong(t("about.p3"), "resalt-text")} />
-  </p>
 </section>

@@ -6,7 +6,7 @@
   },
   "sidebar": {
     "role": "Web developer",
-    "cv": "Ver CV",
+    "cv": "View CV",
     "photoAlt": "Luis Meza",
     "socialAria": "Social media"
   },
@@ -16,7 +16,8 @@
   },
   "hero": {
     "greeting": "Hi, I'm",
-    "scroll": "Scroll"
+    "scroll": "Scroll",
+    "avatarAlt": "Illustrated avatar of Luis Meza that follows the cursor"
   },
   "language": {
     "label": "Language",
@@ -26,9 +27,24 @@
   "about": {
     "title": "About me",
     "aria": "About me",
-    "p1": "I'm Luis, **Full-stack developer** with experience in end-to-end web application development. On the frontend, I work with modern technologies to create clear, functional, and high-performing interfaces, always prioritizing the user experience.",
-    "p2": "On the backend, I develop and maintain business logic, working with relational databases and complex multi-table structures, ensuring system consistency, efficiency, and scalability. ",
-    "p3": "I have an **intermediate level of English** and am characterized by responsibility, punctuality, and a results-oriented approach. I value teamwork, effective communication, and a commitment to quality in every project I undertake."
+    "kicker": "Full-stack",
+    "summary": "**Full-stack** developer of modern web apps, focused on real-time WebSockets and AI/RAG integration.",
+    "summaryDetail": "I build products end to end: clear interfaces, consistent APIs, and systems ready to grow.",
+    "statusLabel": "Now",
+    "statusRole": "Alticsa",
+    "statusLocation": "Lima, Peru",
+    "statusAvailability": "Active",
+    "pillarsTitle": "Focus",
+    "pillar1Title": "Frontend UX",
+    "pillar1Text": "Clear, fast interfaces centered on the user experience.",
+    "pillar2Title": "Scalable backend",
+    "pillar2Text": "Consistent, maintainable APIs, data, and business logic.",
+    "pillar3Title": "Real-time & AI",
+    "pillar3Text": "WebSockets, conversational agents, and RAG search.",
+    "factsTitle": "Quick facts",
+    "factExperience": "Experience in ERP and web products",
+    "factEnglish": "Intermediate English",
+    "factTeam": "Ready for teams and projects"
   },
   "experience": {
     "title": "Experience",
@@ -37,11 +53,16 @@
   "projects": {
     "title": "Projects",
     "aria": "Projects",
-    "hint": "Click a project to open its gallery"
+    "hint": "Scroll through each project; the preview updates as you go",
+    "previewAria": "Preview of the active project"
   },
   "skills": {
     "title": "Skills",
-    "aria": "My skills"
+    "aria": "My skills",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "databases": "Databases",
+    "tools": "AI & Tools"
   },
   "cta": {
     "aria": "Work together",
@@ -55,6 +76,7 @@
   "projectCard": {
     "demo": "Demo",
     "repository": "Repository",
+    "gallery": "View gallery",
     "close": "Close",
     "closeModalAria": "Close dialog",
     "technologiesAria": "Technologies used"

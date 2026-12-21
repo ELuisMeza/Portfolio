@@ -33,7 +33,7 @@ const t = getT(locale);
     </div>
   </div>
   <Navbar locale={locale} />
-  <Mascot client:load />
+  <Mascot client:media="(min-width: 768px)" />
   <main id="content">
     <Hero locale={locale} />
     <Description locale={locale} />

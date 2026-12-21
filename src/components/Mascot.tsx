@@ -31,8 +31,13 @@ const INTERACTIVE = "a, button";
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
-export default function Mascot() {
+interface Props {
+  docked?: boolean;
+}
+
+export default function Mascot({ docked = false }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const idPrefix = docked ? "mascot-docked" : "mascot";
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -81,8 +86,8 @@ export default function Mascot() {
 
     const initial = getTarget();
     const position = { x: initial.x, y: initial.y, scale: initial.scale };
-    let docked = initial.docked;
-    gsap.set(root, position);
+    let inSlot = initial.docked;
+    if (!docked) gsap.set(root, position);
     gsap.set([hand, zzz], { autoAlpha: 0 });
 
     if (reducedMotion) {
@@ -91,6 +96,7 @@ export default function Mascot() {
         gsap.set(root, { x: target.x, y: target.y, scale: target.scale });
       };
       gsap.set(root, { autoAlpha: 1 });
+      if (docked) return;
       gsap.ticker.add(place);
       return () => gsap.ticker.remove(place);
     }
@@ -119,11 +125,13 @@ export default function Mascot() {
     gsap.set(head, { transformOrigin: "50% 70%" });
     gsap.set(hand, { svgOrigin: "176 190" });
     gsap.set(lids, { attr: { ry: 0 } });
-    gsap.fromTo(
-      zzz,
-      { y: 4 },
-      { y: -6, duration: 1.4, yoyo: true, repeat: -1, ease: "sine.inOut" },
-    );
+    if (!docked) {
+      gsap.fromTo(
+        zzz,
+        { y: 4 },
+        { y: -6, duration: 1.4, yoyo: true, repeat: -1, ease: "sine.inOut" },
+      );
+    }
 
     let hovering = false;
     let sleeping = false;
@@ -282,9 +290,9 @@ export default function Mascot() {
 
     const place = (_time: number, deltaTime: number) => {
       const target = getTarget();
-      if (target.docked !== docked) {
-        docked = target.docked;
-        if (docked) greet();
+      if (target.docked !== inSlot) {
+        inSlot = target.docked;
+        if (inSlot) greet();
       }
       const ease = 1 - Math.pow(0.86, deltaTime / 16.67);
       position.x += (target.x - position.x) * ease;
@@ -345,6 +353,25 @@ export default function Mascot() {
       wave();
     };
 
+    if (docked) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) greet();
+        },
+        { threshold: 0.6 },
+      );
+      observer.observe(root);
+      root.addEventListener("click", onMascotClick);
+      scheduleBlink();
+
+      return () => {
+        observer.disconnect();
+        root.removeEventListener("click", onMascotClick);
+        [blinkTimer, flashTimer].forEach((timer) => window.clearTimeout(timer));
+        gsap.killTweensOf([root, body, head, face, pupils, lids, brows, hand, zzz]);
+      };
+    }
+
     gsap.ticker.add(place);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -370,31 +397,35 @@ export default function Mascot() {
       );
       gsap.killTweensOf([root, body, head, face, pupils, lids, brows, hand, zzz]);
     };
-  }, []);
+  }, [docked]);
 
   return (
     <div
       ref={rootRef}
       aria-hidden="true"
       style={{ visibility: "hidden" }}
-      className="fixed left-0 top-0 z-[55] h-16 w-16 cursor-pointer will-change-transform md:h-24 md:w-24"
+      className={
+        docked
+          ? "absolute inset-0 cursor-pointer md:hidden"
+          : "fixed left-0 top-0 z-[55] hidden h-24 w-24 cursor-pointer will-change-transform md:block"
+      }
     >
       <div ref={bodyRef} className="relative h-full w-full">
         <div className="absolute inset-1 rounded-full bg-gradient-to-r from-sky-400/40 via-indigo-400/30 to-fuchsia-400/30 blur-xl" />
         <svg viewBox="0 0 240 240" className="relative h-full w-full overflow-visible">
           <defs>
-            <linearGradient id="mascot-hoodie" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={`${idPrefix}-hoodie`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#1e293b" />
               <stop offset="100%" stopColor="#0f172a" />
             </linearGradient>
-            <linearGradient id="mascot-skin" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={`${idPrefix}-skin`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#f0c7a0" />
               <stop offset="100%" stopColor="#d9a57a" />
             </linearGradient>
-            <clipPath id="mascot-eye-left">
+            <clipPath id={`${idPrefix}-eye-left`}>
               <ellipse cx="96" cy="112" rx="13" ry="11" />
             </clipPath>
-            <clipPath id="mascot-eye-right">
+            <clipPath id={`${idPrefix}-eye-right`}>
               <ellipse cx="144" cy="112" rx="13" ry="11" />
             </clipPath>
           </defs>
@@ -403,7 +434,7 @@ export default function Mascot() {
 
           <path
             d="M58 214c6-38 28-58 62-58s56 20 62 58H58Z"
-            fill="url(#mascot-hoodie)"
+            fill={`url(#${idPrefix}-hoodie)`}
           />
           <path
             d="M92 168c8 10 18 16 28 16s20-6 28-16"
@@ -422,14 +453,14 @@ export default function Mascot() {
               strokeWidth="18"
               strokeLinecap="round"
             />
-            <circle cx="203" cy="132" r="12" fill="url(#mascot-skin)" />
+            <circle cx="203" cy="132" r="12" fill={`url(#${idPrefix}-skin)`} />
             <ellipse cx="191" cy="136" rx="4" ry="6" fill="#e0b089" />
           </g>
 
           <g data-mascot-head>
             <ellipse cx="62" cy="118" rx="10" ry="14" fill="#d9a57a" />
             <ellipse cx="178" cy="118" rx="10" ry="14" fill="#d9a57a" />
-            <ellipse cx="120" cy="112" rx="58" ry="62" fill="url(#mascot-skin)" />
+            <ellipse cx="120" cy="112" rx="58" ry="62" fill={`url(#${idPrefix}-skin)`} />
             <path
               d="M64 108c2-46 28-70 56-70 30 0 54 24 56 70-10-22-24-34-56-34-30 0-46 12-56 34Z"
               fill="#1c1917"
@@ -460,13 +491,13 @@ export default function Mascot() {
               <ellipse cx="96" cy="112" rx="13" ry="11" fill="#f8fafc" />
               <ellipse cx="144" cy="112" rx="13" ry="11" fill="#f8fafc" />
 
-              <g clipPath="url(#mascot-eye-left)">
+              <g clipPath={`url(#${idPrefix}-eye-left)`}>
                 <g data-mascot-pupil>
                   <circle cx="96" cy="113" r="6.2" fill="#1e293b" />
                   <circle cx="98.2" cy="110.6" r="1.8" fill="#f8fafc" />
                 </g>
               </g>
-              <g clipPath="url(#mascot-eye-right)">
+              <g clipPath={`url(#${idPrefix}-eye-right)`}>
                 <g data-mascot-pupil>
                   <circle cx="144" cy="113" r="6.2" fill="#1e293b" />
                   <circle cx="146.2" cy="110.6" r="1.8" fill="#f8fafc" />

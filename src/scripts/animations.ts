@@ -130,6 +130,8 @@ function initReveal() {
 }
 
 function initDrawIcons() {
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
   document.querySelectorAll<SVGSVGElement>("svg[data-draw]").forEach((svg) => {
     const paths = Array.from(svg.querySelectorAll("path"));
     const lengths = paths.map((path) => path.getTotalLength());
@@ -147,7 +149,7 @@ function initDrawIcons() {
       );
 
     ScrollTrigger.create({ trigger: svg, start: "top 92%", once: true, onEnter: draw });
-    svg.closest(".group")?.addEventListener("mouseenter", draw);
+    if (canHover) svg.closest(".group")?.addEventListener("mouseenter", draw);
   });
 }
 

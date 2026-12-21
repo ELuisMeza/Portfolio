@@ -23,6 +23,8 @@ function initCopyButtons() {
 }
 
 function initSpotlight() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
   document.querySelectorAll<HTMLElement>("[data-spotlight]").forEach((card) => {
     card.addEventListener("pointermove", (event) => {
       const rect = card.getBoundingClientRect();

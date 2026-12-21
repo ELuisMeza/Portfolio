@@ -11,7 +11,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getT(locale);
-const cvHref = locale === "en" ? "/CV_Luis_Meza_EN.pdf" : "/CV_Luis_Meza.pdf";
+const cvHref =
+  locale === "en" ? "/CV_Luis_Meza_EN_2026-12.pdf" : "/CV_Luis_Meza_2026-12.pdf";
 const email = "ednilsonluis.11@gmail.com";
 const phone = "+51 924 188 553";
 
@@ -38,6 +39,7 @@ const cardClass =
       <a
         data-magnetic
         href={cvHref}
+        download
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex w-fit items-center gap-2 rounded-full bg-neutral-100 px-6 py-3 text-sm font-semibold text-neutral-900 transition-colors hover:bg-white"

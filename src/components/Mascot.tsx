@@ -5,22 +5,20 @@ type Mood = "neutral" | "happy" | "surprised" | "sleepy";
 
 const MOODS: Record<
   Mood,
-  { mouth: string; mouthFill: string; lid: number; brow: number }
+  { mouth: string; mouthFill: string; brow: number }
 > = {
-  neutral: { mouth: "M108 146c6 5 18 5 24 0", mouthFill: "none", lid: 0, brow: 0 },
+  neutral: { mouth: "M108 146c6 5 18 5 24 0", mouthFill: "none", brow: 0 },
   happy: {
     mouth: "M104 142c6 14 26 14 32 0c-10 3-22 3-32 0Z",
     mouthFill: "#7f1d1d",
-    lid: 0,
     brow: -2.5,
   },
   surprised: {
     mouth: "M114 147a6 7 0 1 0 12 0a6 7 0 1 0-12 0Z",
     mouthFill: "#7f1d1d",
-    lid: 0,
     brow: -5,
   },
-  sleepy: { mouth: "M113 148c4 2 10 2 14 0", mouthFill: "none", lid: 7, brow: 2 },
+  sleepy: { mouth: "M113 148c4 2 10 2 14 0", mouthFill: "none", brow: 2 },
 };
 
 const EDGE_MARGIN = 16;
@@ -53,7 +51,11 @@ export default function Mascot({ docked = false }: Props) {
     const zzz = root.querySelector<SVGGElement>("[data-mascot-zzz]");
     const pupils = root.querySelectorAll<SVGGElement>("[data-mascot-pupil]");
     const lids = root.querySelectorAll<SVGEllipseElement>("[data-mascot-lid]");
-    if (!head || !face || !brows || !mouth || !hand || !zzz) return;
+    const eyes = root.querySelector<SVGGElement>("[data-mascot-eyes]");
+    const closedEyes = root.querySelector<SVGGElement>("[data-mascot-closed-eyes]");
+    if (!head || !face || !brows || !mouth || !hand || !zzz || !eyes || !closedEyes) {
+      return;
+    }
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -88,7 +90,7 @@ export default function Mascot({ docked = false }: Props) {
     const position = { x: initial.x, y: initial.y, scale: initial.scale };
     let inSlot = initial.docked;
     if (!docked) gsap.set(root, position);
-    gsap.set([hand, zzz], { autoAlpha: 0 });
+    gsap.set([hand, zzz, closedEyes], { autoAlpha: 0 });
 
     if (reducedMotion) {
       const place = () => {
@@ -137,7 +139,6 @@ export default function Mascot({ docked = false }: Props) {
     let sleeping = false;
     let flashMood: Mood | null = null;
     let currentMood: Mood = "neutral";
-    let lidRest = 0;
     let browBase = 0;
     let lookY = 0;
     let blinking = false;
@@ -192,10 +193,10 @@ export default function Mascot({ docked = false }: Props) {
       const config = MOODS[mood];
       mouth.setAttribute("d", config.mouth);
       mouth.setAttribute("fill", config.mouthFill);
-      lidRest = config.lid;
       browBase = config.brow;
-      gsap.to(lids, { attr: { ry: lidRest }, duration: 0.25, ease: "power2.out" });
       browY(browBase + lookY * 1.4);
+      gsap.to(eyes, { autoAlpha: mood === "sleepy" ? 0 : 1, duration: 0.25 });
+      gsap.to(closedEyes, { autoAlpha: mood === "sleepy" ? 1 : 0, duration: 0.25 });
       gsap.to(zzz, { autoAlpha: mood === "sleepy" ? 1 : 0, duration: 0.3 });
       gsap.to(body, {
         scale: mood === "happy" ? 1.05 : 1,
@@ -251,7 +252,7 @@ export default function Mascot({ docked = false }: Props) {
           },
         })
         .to(lids, { attr: { ry: 11.4 }, duration: 0.07, ease: "power2.in" })
-        .to(lids, { attr: { ry: () => lidRest }, duration: 0.11, ease: "power2.out" });
+        .to(lids, { attr: { ry: 0 }, duration: 0.11, ease: "power2.out" });
     };
 
     const scheduleBlink = () => {
@@ -368,7 +369,9 @@ export default function Mascot({ docked = false }: Props) {
         observer.disconnect();
         root.removeEventListener("click", onMascotClick);
         [blinkTimer, flashTimer].forEach((timer) => window.clearTimeout(timer));
-        gsap.killTweensOf([root, body, head, face, pupils, lids, brows, hand, zzz]);
+        gsap.killTweensOf([
+          root, body, head, face, pupils, lids, eyes, closedEyes, brows, hand, zzz,
+        ]);
       };
     }
 
@@ -395,7 +398,9 @@ export default function Mascot({ docked = false }: Props) {
       [blinkTimer, flashTimer, idleTimer, touchLookTimer].forEach((timer) =>
         window.clearTimeout(timer),
       );
-      gsap.killTweensOf([root, body, head, face, pupils, lids, brows, hand, zzz]);
+      gsap.killTweensOf([
+        root, body, head, face, pupils, lids, eyes, closedEyes, brows, hand, zzz,
+      ]);
     };
   }, [docked]);
 
@@ -488,38 +493,52 @@ export default function Mascot({ docked = false }: Props) {
                 />
               </g>
 
-              <ellipse cx="96" cy="112" rx="13" ry="11" fill="#f8fafc" />
-              <ellipse cx="144" cy="112" rx="13" ry="11" fill="#f8fafc" />
+              <g data-mascot-eyes>
+                <ellipse cx="96" cy="112" rx="13" ry="11" fill="#f8fafc" />
+                <ellipse cx="144" cy="112" rx="13" ry="11" fill="#f8fafc" />
 
-              <g clipPath={`url(#${idPrefix}-eye-left)`}>
-                <g data-mascot-pupil>
-                  <circle cx="96" cy="113" r="6.2" fill="#1e293b" />
-                  <circle cx="98.2" cy="110.6" r="1.8" fill="#f8fafc" />
+                <g clipPath={`url(#${idPrefix}-eye-left)`}>
+                  <g data-mascot-pupil>
+                    <circle cx="96" cy="113" r="6.2" fill="#1e293b" />
+                    <circle cx="98.2" cy="110.6" r="1.8" fill="#f8fafc" />
+                  </g>
                 </g>
-              </g>
-              <g clipPath={`url(#${idPrefix}-eye-right)`}>
-                <g data-mascot-pupil>
-                  <circle cx="144" cy="113" r="6.2" fill="#1e293b" />
-                  <circle cx="146.2" cy="110.6" r="1.8" fill="#f8fafc" />
+                <g clipPath={`url(#${idPrefix}-eye-right)`}>
+                  <g data-mascot-pupil>
+                    <circle cx="144" cy="113" r="6.2" fill="#1e293b" />
+                    <circle cx="146.2" cy="110.6" r="1.8" fill="#f8fafc" />
+                  </g>
                 </g>
+
+                <ellipse
+                  data-mascot-lid
+                  cx="96"
+                  cy="112"
+                  rx="13.4"
+                  ry="0"
+                  fill="#e8b892"
+                />
+                <ellipse
+                  data-mascot-lid
+                  cx="144"
+                  cy="112"
+                  rx="13.4"
+                  ry="0"
+                  fill="#e8b892"
+                />
               </g>
 
-              <ellipse
-                data-mascot-lid
-                cx="96"
-                cy="112"
-                rx="13.4"
-                ry="0"
-                fill="#e8b892"
-              />
-              <ellipse
-                data-mascot-lid
-                cx="144"
-                cy="112"
-                rx="13.4"
-                ry="0"
-                fill="#e8b892"
-              />
+              <g
+                data-mascot-closed-eyes
+                opacity={0}
+                fill="none"
+                stroke="#1c1917"
+                strokeWidth="3"
+                strokeLinecap="round"
+              >
+                <path d="M85 112c6 6 16 6 22 0" />
+                <path d="M133 112c6 6 16 6 22 0" />
+              </g>
 
               <path
                 d="M120 118c-2 8-2 12 0 16"

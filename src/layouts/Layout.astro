@@ -17,7 +17,11 @@ const canonicalPath = lang === "en" ? "/en/" : "/";
 const canonicalURL = new URL(canonicalPath, site).href;
 const spanishURL = new URL("/", site).href;
 const englishURL = new URL("/en/", site).href;
-const ogImage = new URL("/imgs/yo.jpg", site).href;
+const ogImage = new URL("/imgs/og-card.jpg", site).href;
+const ogImageAlt =
+  lang === "en"
+    ? "Luis Meza, Ednilson Luis Meza Corilla, Fullstack & AI Web Developer"
+    : "Luis Meza, Ednilson Luis Meza Corilla, desarrollador Fullstack & AI";
 const ogLocale = lang === "en" ? "en_US" : "es_PE";
 const ogLocaleAlternate = lang === "en" ? "es_PE" : "en_US";
 const jobTitle =
@@ -76,8 +80,12 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Luis Meza" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogLocaleAlternate} />
     <meta name="twitter:card" content="summary_large_image" />

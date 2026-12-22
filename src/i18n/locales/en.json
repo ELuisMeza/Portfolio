@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Luis Meza",
-    "description": "Fullstack Web Developer with 2+ years of experience building production web applications and ERP systems using React, Next.js, NestJS, FastAPI, PostgreSQL, and cloud deployments on AWS and GCP.",
-    "copyrightName": "Luis Meza Corilla"
+    "title": "Ednilson Luis Meza Corilla | Luis Meza — Fullstack & AI Web Developer",
+    "description": "Ednilson Luis Meza Corilla (Luis Meza), Fullstack & AI Web Developer. Production apps and ERP systems with React, Next.js, NestJS, FastAPI, PostgreSQL, applied AI, AWS, and GCP.",
+    "copyrightName": "Ednilson Luis Meza Corilla (Luis Meza)"
   },
   "sidebar": {
-    "role": "Fullstack AI Developer",
+    "role": "Fullstack & AI Web Developer",
     "cv": "View CV",
-    "photoAlt": "Luis Meza",
+    "photoAlt": "Portrait of Ednilson Luis Meza Corilla (Luis Meza)",
     "socialAria": "Social media"
   },
   "nav": {
@@ -16,6 +16,7 @@
   },
   "hero": {
     "greeting": "Hi, I'm",
+    "fullName": "Ednilson Luis Meza Corilla",
     "scroll": "Scroll"
   },
   "language": {

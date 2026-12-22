@@ -11,6 +11,53 @@ interface Props {
 }
 
 const { title, description, lang } = Astro.props;
+
+const site = Astro.site ?? new URL("https://luismeza11.netlify.app");
+const canonicalPath = lang === "en" ? "/en/" : "/";
+const canonicalURL = new URL(canonicalPath, site).href;
+const spanishURL = new URL("/", site).href;
+const englishURL = new URL("/en/", site).href;
+const ogImage = new URL("/imgs/yo.jpg", site).href;
+const ogLocale = lang === "en" ? "en_US" : "es_PE";
+const ogLocaleAlternate = lang === "en" ? "es_PE" : "en_US";
+const jobTitle =
+  lang === "en"
+    ? "Fullstack & AI Web Developer"
+    : "Desarrollador Web Fullstack e IA";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ednilson Luis Meza Corilla",
+  alternateName: "Luis Meza",
+  jobTitle,
+  url: spanishURL,
+  sameAs: [
+    "https://github.com/ELuisMeza",
+    "https://www.linkedin.com/in/luismeza11/",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lima",
+    addressCountry: "PE",
+  },
+  knowsAbout: [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "NestJS",
+    "FastAPI",
+    "PostgreSQL",
+    "Applied AI",
+    "RAG",
+    "Agents",
+    "WebSockets",
+    "AWS",
+    "GCP",
+  ],
+};
+
+const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -21,7 +68,23 @@ const { title, description, lang } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/webp" href="/favicon.webp" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="es" href={spanishURL} />
+    <link rel="alternate" hreflang="en" href={englishURL} />
+    <link rel="alternate" hreflang="x-default" href={spanishURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlternate} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <title>{title}</title>
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
     <script is:inline>
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("motion");
